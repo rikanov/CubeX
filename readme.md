@@ -45,4 +45,4 @@ CubeX is currently under active development.
 
 The long-term objective is to deliver a complete, reliable, well-tested, and well-documented open-source framework for Rubik's Cube solving and strategy development.
 
-###Mathematics first. Optimization second. Quality throughout.
+# Mathematics first. Optimization second. Quality throughout.
