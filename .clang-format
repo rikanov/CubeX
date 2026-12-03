@@ -43,7 +43,7 @@ BreakTemplateDeclarations: Yes
 
 # Includes and comments
 SortIncludes: Never
-ReflowComments: Never
+ReflowComments: false
 
 # Attributes
 BreakAfterAttributes: Never
