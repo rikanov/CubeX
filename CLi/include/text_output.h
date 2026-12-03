@@ -10,10 +10,11 @@
 
 static const Color::Modifier Default = Color::off;
 
-#define PRINT_OUT if(!TextOutput)return;
-#define DEBUG(info) clog(Color::blue, info, Color::gray, '\n', __FILE__, " line: ", __LINE__);
-#define ERROR(info) clog(Color::red,  info, Color::gray, '\n', __FILE__, " line: ", __LINE__);
-
+#define PRINT_OUT                                                                                                      \
+  if ( !TextOutput )                                                                                                   \
+    return;
+#define DEBUG( info ) clog( Color::blue, info, Color::gray, '\n', __FILE__, " line: ", __LINE__ );
+#define ERROR( info ) clog( Color::red, info, Color::gray, '\n', __FILE__, " line: ", __LINE__ );
 
 extern bool TextOutput;
 
@@ -31,10 +32,10 @@ inline void NL( Color::Modifier c )
   std::cout << c << std::endl;
 }
 
-  // basic text messages
- // --------------------
+// basic text messages
+// --------------------
 template <typename T>
-void clog_ ( T t ) 
+void clog_( T t )
 {
   PRINT_OUT
   if ( typeid( t ) != typeid( Color::Modifier ) )
@@ -49,32 +50,32 @@ void clog_ ( T t )
 }
 
 template <typename T, typename... Args>
-void clog_ ( T t, Args... args ) 
+void clog_( T t, Args... args )
 {
   PRINT_OUT
-  clog_ ( t );
-  clog_ ( args... );
+  clog_( t );
+  clog_( args... );
 }
 
 template <typename T>
-void clog ( T t ) 
+void clog( T t )
 {
   PRINT_OUT
-  std::cout << t << std::endl ;
+  std::cout << t << std::endl;
 }
 
-template<typename T, typename... Args>
-void clog (T t, Args... args) // recursive variadic function
+template <typename T, typename... Args>
+void clog( T t, Args... args ) // recursive variadic function
 {
   PRINT_OUT
-  clog_ ( t );
-  clog  ( args... ) ;
+  clog_( t );
+  clog( args... );
 }
 
- // basic text messages with given separator
+// basic text messages with given separator
 // -----------------------------------------
-template< typename T>
-void slog_ ( const char * sep, T t) 
+template <typename T>
+void slog_( const char* sep, T t )
 {
   PRINT_OUT
   if ( typeid( t ) != typeid( Color::Modifier ) )
@@ -87,27 +88,27 @@ void slog_ ( const char * sep, T t)
   }
 }
 
-template< typename T, typename... Args>
-void slog_ ( const char * sep, T t, Args... args ) 
+template <typename T, typename... Args>
+void slog_( const char* sep, T t, Args... args )
 {
   PRINT_OUT
-  slog_ ( sep, t );
-  slog_ ( sep, args... );
+  slog_( sep, t );
+  slog_( sep, args... );
 }
 
-template< typename T >
-void slog ( const char * sep, T t) 
+template <typename T>
+void slog( const char* sep, T t )
 {
   PRINT_OUT
-  std::cout << t << sep << std::endl ;
+  std::cout << t << sep << std::endl;
 }
 
-template< typename T, typename... Args >
-void slog( const char * sep, T t, Args... args) // recursive variadic function
+template <typename T, typename... Args>
+void slog( const char* sep, T t, Args... args ) // recursive variadic function
 {
   PRINT_OUT
-  slog_ ( sep, t );
-  slog  ( sep, args... ) ;
+  slog_( sep, t );
+  slog( sep, args... );
 }
 
 std::string numL( const uint64_t num, const size_t size );

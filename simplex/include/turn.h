@@ -6,11 +6,16 @@
 class Turn
 {
   uint8_t m_id;
-public:
-  constexpr Turn(): m_id( 0 ) {}
-  constexpr Turn( const uint8_t & id ): m_id( id ) {}
 
-  constexpr Turn operator + ( const Turn & turn ) const
+public:
+  constexpr Turn() : m_id( 0 )
+  {
+  }
+  constexpr Turn( const uint8_t& id ) : m_id( id )
+  {
+  }
+
+  constexpr Turn operator+( const Turn& turn ) const
   {
     return ( m_id + turn.m_id ) % 4;
   }
@@ -21,6 +26,6 @@ public:
   }
 };
 
-std::ostream & operator << ( std::ostream &, const Turn & );
+std::ostream& operator<<( std::ostream&, const Turn& );
 
-#endif  //  ! ___TURN_GROUP__H
+#endif //  ! ___TURN_GROUP__H

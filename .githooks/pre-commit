@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+while IFS= read -r -d '' file; do
+    echo "Checking formatting: $file"
+
+    git show ":$file" |
+        clang-format --dry-run --Werror \
+            --assume-filename="$file"
+
+done < <(
+    git diff --cached --name-only \
+        --diff-filter=ACMR -z -- '*.h' '*.cpp'
+)
+

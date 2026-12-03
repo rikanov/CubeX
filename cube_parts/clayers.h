@@ -5,14 +5,18 @@
 
 using Layer = uint8_t;
 
-template< cube_size N >
+template <cube_size N>
 class Layers
 {
   Layer m_id;
 
 public:
-  constexpr Layers(): m_id( 0 ) {}
-  constexpr Layers( const Layer & id ): m_id( id ) {}
+  constexpr Layers() : m_id( 0 )
+  {
+  }
+  constexpr Layers( const Layer& id ) : m_id( id )
+  {
+  }
   constexpr Layer id() const
   {
     return m_id;
@@ -24,4 +28,4 @@ public:
   }
 };
 
-#endif  //  ! ___CUBE_ROTATION_LAYERS__H
+#endif //  ! ___CUBE_ROTATION_LAYERS__H

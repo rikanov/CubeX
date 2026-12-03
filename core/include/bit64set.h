@@ -6,35 +6,37 @@
 #include <type_traits>
 #include <text_output.h>
 
-template< typename Type >
+template <typename Type>
 class BitSet
 {
   // Csak uint16_t, uint32_t és uint64_t engedélyezett
-  static_assert(std::is_same_v<Type, uint16_t> ||
-  std::is_same_v<Type, uint32_t> ||
-  std::is_same_v<Type, uint64_t>,
-  "BitSet can only be used with uint16_t, uint32_t, or uint64_t");
+  static_assert( std::is_same_v<Type, uint16_t> || std::is_same_v<Type, uint32_t> || std::is_same_v<Type, uint64_t>,
+                 "BitSet can only be used with uint16_t, uint32_t, or uint64_t" );
 
   Type m_data;
 
 public:
-  constexpr BitSet() : m_data( 0 ) {}
-  constexpr BitSet( const Type & data ) : m_data( data ) {}
+  constexpr BitSet() : m_data( 0 )
+  {
+  }
+  constexpr BitSet( const Type& data ) : m_data( data )
+  {
+  }
 
   // A paraméter típusát size_t-re cseréltem, hiszen itt bit-indexeket adunk át
-  constexpr BitSet( const std::initializer_list<size_t> & iList ) : m_data( 0 )
+  constexpr BitSet( const std::initializer_list<size_t>& iList ) : m_data( 0 )
   {
     for ( auto bit : iList )
     {
       add( bit );
     }
   }
-  constexpr operator Type & ()
+  constexpr operator Type&()
   {
     return m_data;
   }
 
-  constexpr operator const Type & () const
+  constexpr operator const Type&() const
   {
     return m_data;
   }
@@ -54,7 +56,7 @@ public:
     return m_data <= static_cast<Type>( 1ULL << id );
   }
 
-  bool operator >> ( uint8_t & next )
+  bool operator>>( uint8_t& next )
   {
     if ( 0 == m_data )
     {
@@ -85,7 +87,7 @@ public:
 private:
   inline uint8_t get_ctz() const
   {
-    if constexpr ( sizeof(Type) == 8 )
+    if constexpr ( sizeof( Type ) == 8 )
     {
       return __builtin_ctzll( m_data );
     }
@@ -96,10 +98,10 @@ private:
   }
 };
 
-template< typename Type >
-std::ostream & operator << ( std::ostream & os, const BitSet<Type> & bs )
+template <typename Type>
+std::ostream& operator<<( std::ostream& os, const BitSet<Type>& bs )
 {
-  return os << static_cast<Type>(bs) << Color::off;
+  return os << static_cast<Type>( bs ) << Color::off;
 }
 
-#endif  //  ! ___BIT64_SET__H
+#endif //  ! ___BIT64_SET__H

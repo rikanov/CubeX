@@ -2,7 +2,6 @@
 
 bool TextOutput = true;
 
-
 std::string numL( const uint64_t num, const size_t size )
 {
   std::string out = std::to_string( num );
