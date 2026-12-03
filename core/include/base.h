@@ -8,6 +8,20 @@
 
 typedef const size_t cube_size;
 
+// Constexprs integer Abs() function for CLang compiler
+inline constexpr int iabs(int x) noexcept
+{
+  return x < 0 ? -x : x;
+}
+
+static_assert(iabs(-3) == 3);
+static_assert(iabs(-2) == 2);
+static_assert(iabs(-1) == 1);
+static_assert(iabs( 0) == 0);
+static_assert(iabs( 1) == 1);
+static_assert(iabs( 2) == 2);
+static_assert(iabs( 3) == 3);
+
  // Signum
 //--------
 template < typename Type > inline constexpr

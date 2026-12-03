@@ -29,8 +29,8 @@ constexpr Perm3::Perm3( const uint8_t & id )
 
 constexpr size_t Perm3::id() const
 {
-  const int pos = abs( m_perm[1] ) - 1;
-  const size_t base = Permutations[ pos ][2] == abs( m_perm[2] ) ? pos : pos + 3;
+  const int pos = iabs( m_perm[1] ) - 1;
+  const size_t base = Permutations[ pos ][2] == iabs( m_perm[2] ) ? pos : pos + 3;
   const size_t sign1 = m_perm[1].reverted() ? 1 : 0 ;
   const size_t sign2 = m_perm[2].reverted() ? 2 : 0 ;
   return base + 6 * ( sign1 + sign2 );
@@ -51,7 +51,7 @@ constexpr Perm3 Perm3::operator * ( const Perm3 & twist ) const
   for( int i : { 1, 2, 3 } )
   {
     const Axis axis = twist.m_perm[i];
-    result.m_perm[i] = m_perm[ abs( axis ) ];
+    result.m_perm[i] = m_perm[ iabs( axis ) ];
     if ( axis.reverted() )
     {
       result.m_perm[i].invert();
