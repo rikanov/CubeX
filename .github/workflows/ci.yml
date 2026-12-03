@@ -16,6 +16,16 @@ jobs:
     runs-on: ubuntu-24.04
 
     steps:
+      - name: Display clang-format version
+        run: clang-format --version
+
+      - name: Validate clang-format configuration
+        run: clang-format --style=file --dump-config > /dev/null
+
+      - name: Check C++ formatting
+        run: |
+          git ls-files -z '*.h' '*.cpp' |
+            xargs -0 -r clang-format --dry-run --Werror
       - name: Checkout repository
         uses: actions/checkout@v4
 
