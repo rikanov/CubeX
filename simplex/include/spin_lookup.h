@@ -14,6 +14,8 @@ class SpinLookUp
                                             { 0,  8,  6,  2 },   //  RUF, BUR, LUB, FUL
                                             { 0, 13, 18,  7 },  //   RUF, ULF, LDF, DRF
                                           };
+                                    // 0| 1| 2| 3| 4| 5| 6| 7| 8| 9|10|11|12|13|14|15|16|17|18|19|20|21|22|23 //
+  static constexpr Turn Turns [24] = { 0, 0, 3, 1, 0, 0, 2, 3, 1, 0, 0, 0, 2, 1, 0, 3, 0, 0, 2, 0, 0, 0, 0, 0 };
   uint8_t m_compose [ 24 ] [ 24 ] = {};
   uint8_t m_invert  [ 24 ] = {};
   uint8_t m_twister [ 24 ] = {};
@@ -46,6 +48,11 @@ public:
   constexpr Axis twister( const uint8_t id ) const
   {
     return m_twister[id];
+  }
+
+  constexpr Turn turn( const uint8_t id ) const
+  {
+    return Turns[id];
   }
 };
 

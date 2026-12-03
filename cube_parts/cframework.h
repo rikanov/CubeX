@@ -1,12 +1,17 @@
-#ifndef ___CUBE_FRAMEWORK__H
-#define ___CUBE_FRAMEWORK__H
+#ifndef CUBEX_CFRAMEWORK_H
+#define CUBEX_CFRAMEWORK_H
 
 #include <cposition.h>
 #include <array>
+#include <rubikview.h>
+#include <memory>
+#include <stdexcept>
 
 template< cube_size N >
 class CFrame
 {
+  std::array< uint8_t, N * N * N > m_viewArray{};
+  std::unique_ptr< RubikView > m_view3D;
 protected:
   using Frame = std::array< CPosition<N>, N * N * N >;
 
@@ -16,16 +21,33 @@ protected:
 
   CPosition<N> whereIs( const Coords<N> & pos ) const;
   Spin whatIs( const Coords<N> & pos ) const;
+  void printLine( const Spin spin, const size_t line ) const;
 
 public:
   CFrame()
   {
     init();
   }
+  CFrame(const CFrame&) = delete;
+  CFrame& operator=(const CFrame&) = delete;
+  CFrame(CFrame&&) = delete;
+  CFrame& operator=(CFrame&&) = delete;
 
   void operator << ( const Rotate<N> & slice );
-  void printLine( const Spin spin, const size_t line ) const;
   void print() const;
+  void view3D();
+  void runView3D()
+  {
+    if (m_view3D)
+    {
+      m_view3D->run();
+      closeView3D();
+    }
+  }
+  void closeView3D()
+  {
+    m_view3D.reset();
+  }
 };
 
 template< cube_size N >
@@ -57,10 +79,23 @@ Spin CFrame<N>::whatIs( const Coords<N> & pos ) const
 template< cube_size N >
 void CFrame<N>::operator << ( const Rotate<N> & slice )
 {
-  for ( auto & pos : m_frame )
-  {
+  const Spin spin = slice.spin();
+  if (spin.id() >= 24)
+    throw std::invalid_argument("invalid spin id");
+  if (spin.id() == 0) return;
+  if (spin.twister() == _NA)
+    throw std::invalid_argument("invalid rotation spin");
+  const auto layer = slice.layer();
+  const std::size_t validMask = (std::size_t{1} << N) - 1;
+  if (layer & ~validMask)
+    throw std::invalid_argument("invalid layer mask");
+  if (!layer) return;
+
+  if (m_view3D)
+    m_view3D->rotate(spin, static_cast<Layer>(layer));
+
+  for (auto & pos : m_frame)
     pos *= slice;
-  }
 }
 
 template< cube_size N>
@@ -102,4 +137,18 @@ void CFrame<N>::print() const
   NL();
 }
 
-#endif  //  ! ___CUBE_FRAMEWORK__H
+template< cube_size N >
+void CFrame<N>::view3D()
+{
+  if( m_view3D )
+  {
+    return;
+  }
+  for (const auto & pos : m_frame)
+    m_viewArray[pos.coords().id()] = pos.state().id();
+
+  m_view3D = std::make_unique<RubikView>(N, m_viewArray);
+  m_view3D->setMode(RubikView::Mode::Demo);
+}
+
+#endif // CUBEX_CFRAMEWORK_H

@@ -13,7 +13,7 @@ class Layers
 public:
   constexpr Layers(): m_id( 0 ) {}
   constexpr Layers( const Layer & id ): m_id( id ) {}
-  constexpr size_t id() const
+  constexpr Layer id() const
   {
     return m_id;
   }

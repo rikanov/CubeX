@@ -81,9 +81,15 @@ public:
   {
     return Perm3( LookUp.inv( m_id ) ).whatIs( axis );
   }
+
   constexpr Axis twister() const
   {
     return LookUp.twister( m_id );
+  }
+
+  constexpr Turn turn() const
+  {
+    return LookUp.turn( m_id );
   }
 
 };

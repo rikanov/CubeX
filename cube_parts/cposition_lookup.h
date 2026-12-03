@@ -4,11 +4,6 @@
 
 #include <coords.h>
 
-#define cube_positions( x, y ,z, N ) \
-  for( size_t x = 0; x < N; ++ x )    \
-    for( size_t y = 0; y < N; ++ y )   \
-      for( size_t z = 0; z < N; ++ z )  \
-
 
 template< cube_size N >
 class CPositionLookUp

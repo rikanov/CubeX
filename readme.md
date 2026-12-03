@@ -1,0 +1,48 @@
+# CubeX
+
+**An algebraic approach to Rubik's Cube solving and strategy development.**
+
+## About
+
+CubeX is a modern reimplementation and further development of my original computer science thesis, which explored algorithmic approaches to solving Rubik's cubes and generating custom solving strategies.
+
+Rather than providing another conventional Rubik's Cube solver, CubeX aims to establish a mathematically grounded framework in which solving problems, algorithms, and strategies can be defined, combined, and explored programmatically.
+
+## Project Goals
+
+- Support NxNxN Rubik's cubes from 2×2×2 to 7×7×7.
+- Develop an efficient algebraic representation of cube states and transformations.
+- Implement composable, pattern-based solvers.
+- Provide a domain-specific language (DSL) for defining solving problems and generating custom strategies.
+- Provide both command-line and interactive 3D interfaces.
+- Investigate performance optimizations through reproducible benchmarks.
+
+## Design Principles
+
+- Mathematical correctness and clarity before optimization.
+- Efficient data representation and hardware-aware algorithms.
+- Separation of the mathematical core from user interfaces.
+- Portability, maintainability, and minimal external dependencies.
+- Comprehensive testing and documentation.
+
+## Technology
+
+- Modern C++ (C++20)
+- CMake
+- OpenGL and GLSL
+- GLFW
+- GCC and Clang
+
+## License
+
+CubeX is free and open-source software licensed under the GNU General Public License, version 3 (GPLv3).
+
+See the [LICENSE](LICENSE) file for details.
+
+## Project Status
+
+CubeX is currently under active development.
+
+The long-term objective is to deliver a complete, reliable, well-tested, and well-documented open-source framework for Rubik's Cube solving and strategy development.
+
+###Mathematics first. Optimization second. Quality throughout.

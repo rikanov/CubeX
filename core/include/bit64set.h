@@ -3,27 +3,33 @@
 
 #include <cstdint>
 #include <initializer_list>
+#include <type_traits>
 #include <text_output.h>
-#include <math.h>
 
-template< typename Type > // unsigned integers
+template< typename Type >
 class BitSet
 {
+  // Csak uint16_t, uint32_t és uint64_t engedélyezett
+  static_assert(std::is_same_v<Type, uint16_t> ||
+  std::is_same_v<Type, uint32_t> ||
+  std::is_same_v<Type, uint64_t>,
+  "BitSet can only be used with uint16_t, uint32_t, or uint64_t");
+
   Type m_data;
 
 public:
-  constexpr BitSet(): m_data( 0 ) {}
-  constexpr BitSet( const Type & data ): m_data( data ) {}
-  constexpr BitSet( const std::initializer_list<Type> & iList )
-    : m_data( 0 )
+  constexpr BitSet() : m_data( 0 ) {}
+  constexpr BitSet( const Type & data ) : m_data( data ) {}
+
+  // A paraméter típusát size_t-re cseréltem, hiszen itt bit-indexeket adunk át
+  constexpr BitSet( const std::initializer_list<size_t> & iList ) : m_data( 0 )
   {
-    for ( auto P : iList )
+    for ( auto bit : iList )
     {
-      add( P );
+      add( bit );
     }
   }
-
-  operator Type & ()
+  constexpr operator Type & ()
   {
     return m_data;
   }
@@ -33,56 +39,19 @@ public:
     return m_data;
   }
 
-  constexpr bool notEmpty() const
-  {
-    return m_data > 0;
-  }
-
-  constexpr void set( const Type ds )
-  {
-    m_data = ds;
-  }
-
-  constexpr bool restrict( const BitSet & bm )
-  {
-    m_data &= bm.m_data;  // set intersection
-    return 0 != m_data;
-  }
-
-  constexpr Type restrict( const Type rs )
-  {
-    m_data &= rs; // set intersection
-    return m_data;
-  }
-
-  constexpr void expand( const BitSet & bm )
-  {
-    m_data |= bm.m_data;  // set union
-  }
-
-  constexpr void expand( const Type rs )
-  {
-    m_data |= rs;  // set union
-  }
-
-  constexpr void exclude( const Type rs )
-  {
-    m_data -= ( m_data & rs );
-  }
-
   constexpr bool contains( const size_t bit ) const
   {
-    return m_data & ( 1ULL << bit );
+    return m_data & static_cast<Type>( 1ULL << bit );
   }
 
   constexpr bool isLowBound( const uint8_t id ) const
   {
-    return ( m_data & ( ( 1ULL <<  id ) - 1 ) ) == 0 ;
+    return ( m_data & static_cast<Type>( ( 1ULL << id ) - 1 ) ) == 0;
   }
 
   constexpr bool isHighBound( const uint8_t id ) const
   {
-    return m_data <= ( 1ULL << id );
+    return m_data <= static_cast<Type>( 1ULL << id );
   }
 
   bool operator >> ( uint8_t & next )
@@ -91,35 +60,46 @@ public:
     {
       return false;
     }
-    // the rightmost high bit ie the smallest member of the set
-    next =  __builtin_ctzl( m_data );
-    m_data -= ( 1ULL << next );
+    next = get_ctz();
+    m_data &= static_cast<Type>( ~( 1ULL << next ) );
     return true;
   }
 
   uint8_t pop()
   {
-    // the rightmost high bit ie the smallest member of the set
-    const Type least =  __builtin_ctzl( m_data );
-    m_data -= ( 1ULL << least );
+    const uint8_t least = get_ctz();
+    m_data &= static_cast<Type>( ~( 1ULL << least ) );
     return least;
   }
 
   constexpr void add( const size_t bit )
   {
-    m_data |= ( 1ULL << bit );
+    m_data |= static_cast<Type>( 1ULL << bit );
   }
 
   constexpr void remove( const size_t bit )
   {
-    exclude( 1ULL << bit );
+    m_data &= static_cast<Type>( ~( 1ULL << bit ) );
+  }
+
+private:
+  inline uint8_t get_ctz() const
+  {
+    if constexpr ( sizeof(Type) == 8 )
+    {
+      return __builtin_ctzll( m_data );
+    }
+    else
+    {
+      return __builtin_ctz( m_data );
+    }
   }
 };
 
 template< typename Type >
 std::ostream & operator << ( std::ostream & os, const BitSet<Type> & bs )
 {
-  return os << bs << Color::off;
+  return os << static_cast<Type>(bs) << Color::off;
 }
 
 #endif  //  ! ___BIT64_SET__H

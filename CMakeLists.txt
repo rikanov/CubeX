@@ -1,22 +1,45 @@
-cmake_minimum_required(VERSION 3.0)
+cmake_minimum_required(VERSION 3.16)
 
-project(rubikn)
+project(CubeX
+    VERSION 0.1.0
+    DESCRIPTION "Algebraic Rubik's Cube solving framework"
+    LANGUAGES CXX
+)
 
-include_directories( simplex/include )
-include_directories( rubik/ )
-include_directories( cube_rotations/ )
-include_directories( cube_parts/ )
-include_directories( core/include )
-include_directories( CLi/include )
-include_directories( 3Dview/include )
+# C++ standard
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
+# External libraries
+find_package(OpenGL REQUIRED)
+find_package(glfw3 3.3 REQUIRED)
 
-add_subdirectory( CLi )
-add_subdirectory( simplex )
+# Include directories
+include_directories(
+    simplex/include
+    cube_rotations
+    cube_parts
+    core/include
+    CLi/include
+    3Dview/include
+)
 
-add_executable( rubikn main.cpp )
+# Internal libraries
+add_subdirectory(CLi)
+add_subdirectory(simplex)
+add_subdirectory(3Dview)
 
-set_property( TARGET rubikn PROPERTY CXX_STANDARD 17 )
-target_link_libraries( rubikn cli simplex )
+# Main executable
+add_executable(cubex main.cpp)
 
-install( TARGETS rubikn RUNTIME DESTINATION bin )
+target_link_libraries(cubex PRIVATE
+    simplex
+    cli
+    glfw
+    OpenGL::GL
+    cubex_view
+)
+
+# Installation
+install(TARGETS cubex RUNTIME DESTINATION bin)

@@ -12,7 +12,7 @@ inline void CLS()
 #else
 inline void CLS()
 {
-  std::cout<< u8"\033[2J\033[1;1H"; //Using ANSI Escape Sequences 
+  std::cout<< "\033[2J\033[1;1H"; //Using ANSI Escape Sequences
 }
 #endif
 

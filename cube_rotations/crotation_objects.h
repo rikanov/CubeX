@@ -17,7 +17,8 @@ public:
   constexpr Rotate( const Layers<N> layers, const Spin spin );
   constexpr Rotate( const Layers<N> layers, const Turn turn );
 
-  size_t layers () const;
+  size_t  layers() const;
+  Layer    layer() const;
   Axis   twister() const;
   Spin      spin() const;
 
@@ -45,6 +46,12 @@ template< cube_size N >
 size_t Rotate<N>::layers () const
 {
   return m_layers.id() << N * ( twister() - 1 );
+}
+
+template< cube_size N >
+Layer Rotate<N>::layer () const
+{
+  return m_layers.id();
 }
 
 template< cube_size N >
