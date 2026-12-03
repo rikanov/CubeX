@@ -1,11 +1,10 @@
-#include <permutation3.h>
-
 constexpr Perm3::Perm3() : Perm3( 0 )
 {
 }
-constexpr Perm3::Perm3( const uint8_t& id )
+// IDs are interpreted modulo 24.
+constexpr Perm3::Perm3( std::uint8_t id )
 {
-  const size_t pid = id % 6;
+  const std::size_t pid = id % 6;
   for ( int i : { 1, 2, 3 } )
   {
     m_perm[i] = Permutations[pid][i];
@@ -25,22 +24,13 @@ constexpr Perm3::Perm3( const uint8_t& id )
   m_perm[3] = m_perm[1] * m_perm[2];
 }
 
-constexpr size_t Perm3::id() const
+constexpr std::size_t Perm3::id() const
 {
   const int pos = iabs( m_perm[1] ) - 1;
-  const size_t base = Permutations[pos][2] == iabs( m_perm[2] ) ? pos : pos + 3;
-  const size_t sign1 = m_perm[1].reverted() ? 1 : 0;
-  const size_t sign2 = m_perm[2].reverted() ? 2 : 0;
+  const std::size_t base = Permutations[pos][2] == iabs( m_perm[2] ) ? pos : pos + 3;
+  const std::size_t sign1 = m_perm[1].reverted() ? 1 : 0;
+  const std::size_t sign2 = m_perm[2].reverted() ? 2 : 0;
   return base + 6 * ( sign1 + sign2 );
-}
-
-constexpr Perm3& Perm3::operator=( const Perm3& perm )
-{
-  for ( int i : { 1, 2, 3 } )
-  {
-    m_perm[i] = perm.m_perm[i];
-  }
-  return *this;
 }
 
 constexpr Perm3 Perm3::operator*( const Perm3& twist ) const
@@ -58,12 +48,12 @@ constexpr Perm3 Perm3::operator*( const Perm3& twist ) const
   return result;
 }
 
-constexpr Axis Perm3::whatIs( const Axis axis ) const
+constexpr Axis Perm3::whatIs( Axis axis ) const
 {
   return axis.reverted() ? m_perm[-axis].inv() : m_perm[axis];
 }
 
-constexpr Axis Perm3::operator[]( const Axis axis ) const
+constexpr Axis Perm3::operator[]( Axis axis ) const
 {
   return whatIs( axis );
 }

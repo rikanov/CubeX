@@ -1,107 +1,112 @@
-#ifndef ___BIT64_SET__H
-#define ___BIT64_SET__H
+#ifndef CUBEX_CORE_BITSET_H
+#define CUBEX_CORE_BITSET_H
 
+#include <bit>
+#include <cassert>
+#include <cstddef>
 #include <cstdint>
 #include <initializer_list>
+#include <limits>
+#include <ostream>
 #include <type_traits>
-#include <text_output.h>
 
 template <typename Type>
 class BitSet
 {
-  // Csak uint16_t, uint32_t és uint64_t engedélyezett
-  static_assert( std::is_same_v<Type, uint16_t> || std::is_same_v<Type, uint32_t> || std::is_same_v<Type, uint64_t>,
-                 "BitSet can only be used with uint16_t, uint32_t, or uint64_t" );
+  static_assert( std::is_same_v<Type, std::uint16_t> || std::is_same_v<Type, std::uint32_t> ||
+                 std::is_same_v<Type, std::uint64_t> );
 
-  Type m_data;
+  Type m_data = 0;
 
 public:
-  constexpr BitSet() : m_data( 0 )
-  {
-  }
-  constexpr BitSet( const Type& data ) : m_data( data )
+  static constexpr std::size_t Capacity = std::numeric_limits<Type>::digits;
+
+  constexpr BitSet() noexcept = default;
+  constexpr BitSet( Type data ) noexcept : m_data( data )
   {
   }
 
-  // A paraméter típusát size_t-re cseréltem, hiszen itt bit-indexeket adunk át
-  constexpr BitSet( const std::initializer_list<size_t>& iList ) : m_data( 0 )
+  constexpr BitSet( std::initializer_list<std::size_t> bits ) noexcept
   {
-    for ( auto bit : iList )
+    for ( auto bit : bits )
     {
       add( bit );
     }
   }
-  constexpr operator Type&()
+
+  constexpr operator Type&() noexcept
   {
     return m_data;
   }
 
-  constexpr operator const Type&() const
+  constexpr operator const Type&() const noexcept
   {
     return m_data;
   }
 
-  constexpr bool contains( const size_t bit ) const
+  [[nodiscard]] constexpr bool empty() const noexcept
   {
-    return m_data & static_cast<Type>( 1ULL << bit );
+    return m_data == 0;
   }
 
-  constexpr bool isLowBound( const uint8_t id ) const
+  [[nodiscard]] constexpr int count() const noexcept
   {
-    return ( m_data & static_cast<Type>( ( 1ULL << id ) - 1 ) ) == 0;
+    return std::popcount( m_data );
   }
 
-  constexpr bool isHighBound( const uint8_t id ) const
+  // Precondition for bit-index operations: bit < Capacity.
+  [[nodiscard]] constexpr bool contains( std::size_t bit ) const noexcept
   {
-    return m_data <= static_cast<Type>( 1ULL << id );
+    assert( bit < Capacity );
+    return ( m_data & ( std::uint64_t( 1 ) << bit ) ) != 0;
   }
 
-  bool operator>>( uint8_t& next )
+  [[nodiscard]] constexpr bool isLowBound( std::uint8_t id ) const noexcept
   {
-    if ( 0 == m_data )
+    return empty() || std::countr_zero( m_data ) >= id;
+  }
+
+  [[nodiscard]] constexpr bool isHighBound( std::uint8_t id ) const noexcept
+  {
+    return std::bit_width( m_data ) <= static_cast<int>( id ) + 1;
+  }
+
+  constexpr void add( std::size_t bit ) noexcept
+  {
+    assert( bit < Capacity );
+    m_data |= static_cast<Type>( std::uint64_t( 1 ) << bit );
+  }
+
+  constexpr void remove( std::size_t bit ) noexcept
+  {
+    assert( bit < Capacity );
+    m_data &= static_cast<Type>( ~( std::uint64_t( 1 ) << bit ) );
+  }
+
+  // Precondition: the set is not empty.
+  constexpr std::uint8_t pop() noexcept
+  {
+    assert( !empty() );
+    const auto next = std::countr_zero( m_data );
+    m_data &= m_data - 1;
+    return static_cast<std::uint8_t>( next );
+  }
+
+  [[nodiscard]] constexpr bool operator>>( std::uint8_t& next ) noexcept
+  {
+    if ( empty() )
     {
       return false;
     }
-    next = get_ctz();
-    m_data &= static_cast<Type>( ~( 1ULL << next ) );
+    next = pop();
     return true;
-  }
-
-  uint8_t pop()
-  {
-    const uint8_t least = get_ctz();
-    m_data &= static_cast<Type>( ~( 1ULL << least ) );
-    return least;
-  }
-
-  constexpr void add( const size_t bit )
-  {
-    m_data |= static_cast<Type>( 1ULL << bit );
-  }
-
-  constexpr void remove( const size_t bit )
-  {
-    m_data &= static_cast<Type>( ~( 1ULL << bit ) );
-  }
-
-private:
-  inline uint8_t get_ctz() const
-  {
-    if constexpr ( sizeof( Type ) == 8 )
-    {
-      return __builtin_ctzll( m_data );
-    }
-    else
-    {
-      return __builtin_ctz( m_data );
-    }
   }
 };
 
 template <typename Type>
-std::ostream& operator<<( std::ostream& os, const BitSet<Type>& bs )
+std::ostream& operator<<( std::ostream& os, const BitSet<Type>& bits )
 {
-  return os << static_cast<Type>( bs ) << Color::off;
+  return os << static_cast<Type>( bits );
 }
 
-#endif //  ! ___BIT64_SET__H
+#endif // CUBEX_CORE_BITSET_H

@@ -1,15 +1,20 @@
-#ifndef ___PROJECT_BASE__H
-#define ___PROJECT_BASE__H
+#ifndef CUBEX_CORE_BASE_H
+#define CUBEX_CORE_BASE_H
 
-#include <text_output.h>
-#include <initializer_list>
+#include <text_output.h> // Transitional dependency until Axis and CLI are revised.
 #include <algorithm>
+#include <cassert>
+#include <concepts>
+#include <cstddef>
+#include <initializer_list>
 #include <iterator>
+#include <type_traits>
 
-typedef const size_t cube_size;
+// Immutable cube dimension, determined at compile time or construction.
+using cube_size = const std::size_t;
 
-// Constexprs integer Abs() function for CLang compiler
-inline constexpr int iabs( int x ) noexcept
+// Precondition: the absolute value of x is representable as int.
+[[nodiscard]] constexpr int iabs( int x ) noexcept
 {
   return x < 0 ? -x : x;
 }
@@ -22,31 +27,25 @@ static_assert( iabs( 1 ) == 1 );
 static_assert( iabs( 2 ) == 2 );
 static_assert( iabs( 3 ) == 3 );
 
-// Signum
-//--------
-template <typename Type>
-inline constexpr int sgn( Type x, std::false_type is_signed )
+template <std::integral Type>
+[[nodiscard]] constexpr int sgn( Type x ) noexcept
 {
-  return Type( 0 ) < x;
+  if constexpr ( std::is_signed_v<Type> )
+  {
+    return ( Type( 0 ) < x ) - ( x < Type( 0 ) );
+  }
+  else
+  {
+    return Type( 0 ) < x;
+  }
 }
 
-template <typename Type>
-inline constexpr int sgn( Type x, std::true_type is_signed )
+// Precondition: 0 <= pow <= 6.
+[[nodiscard]] constexpr std::size_t pow24( int pow ) noexcept
 {
-  return ( Type( 0 ) < x ) - ( x < Type( 0 ) );
+  assert( pow >= 0 && pow <= 6 );
+  constexpr std::size_t powers[] = { 1, 24, 576, 13824, 331776, 7962624, 191102976 };
+  return powers[pow];
 }
 
-template <typename Type>
-inline constexpr int sgn( Type x )
-{
-  return sgn( x, std::is_signed<Type>() );
-}
-
-// Powers of 24
-//--------------
-constexpr inline size_t pow24( const int pow )
-{
-  constexpr size_t _pow24[] = { 1, 24, 576, 13824, 331776, 7962624, 191102976 };
-  return _pow24[pow];
-}
-#endif //  ! ___PROJECT_BASE__H
+#endif // CUBEX_CORE_BASE_H

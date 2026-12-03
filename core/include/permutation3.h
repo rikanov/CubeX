@@ -1,7 +1,9 @@
-#ifndef ___AXIS_PERMUTATIONS__H
-#define ___AXIS_PERMUTATIONS__H
+#ifndef CUBEX_CORE_PERMUTATION3_H
+#define CUBEX_CORE_PERMUTATION3_H
 
+#include <axis.h>
 #include <base.h>
+#include <cstdint>
 
 class Perm3
 {
@@ -12,16 +14,15 @@ class Perm3
 
 public:
   constexpr Perm3();
-  constexpr Perm3( const uint8_t& id );
-  constexpr size_t id() const;
+  constexpr explicit Perm3( std::uint8_t id );
+  [[nodiscard]] constexpr std::size_t id() const;
 
-  constexpr Perm3& operator=( const Perm3& perm );
-  constexpr Perm3 operator*( const Perm3& twist ) const;
+  [[nodiscard]] constexpr Perm3 operator*( const Perm3& twist ) const;
 
-  constexpr Axis whatIs( const Axis axis ) const;
-  constexpr Axis operator[]( const Axis axis ) const;
+  [[nodiscard]] constexpr Axis whatIs( Axis axis ) const;
+  [[nodiscard]] constexpr Axis operator[]( Axis axis ) const;
 };
 
 // include constexpr source
-#include "../source/permutation3.cpp"
-#endif //  ! ___AXIS_PERMUTATIONS__H
+#include "permutation3.inl"
+#endif // CUBEX_CORE_PERMUTATION3_H
