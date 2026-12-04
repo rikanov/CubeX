@@ -1,0 +1,6 @@
+add_subdirectory(CLi)
+add_subdirectory(3Dview)
+add_executable(cubex main.cpp)
+target_include_directories(cubex PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include")
+target_link_libraries(cubex PRIVATE cubex_strategy cubex_cli cubex_view)
+install(TARGETS cubex RUNTIME DESTINATION bin)
