@@ -59,9 +59,7 @@ public:
     return m_id;
   }
 
-  const Color::Modifier color() const;
   std::string str() const;
-  void plot() const;
 
   constexpr Axis what( const Axis axis ) const
   {

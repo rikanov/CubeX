@@ -4,10 +4,11 @@ target_include_directories(cubex_text_output PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}
 add_library(cubex_cli STATIC
     source/_intro_screen.cpp
     source/cli.cpp
+    source/cube_output.cpp
     source/repl.cpp
     source/repl_autocomp.cpp
 )
-target_link_libraries(cubex_cli PUBLIC cubex_text_output)
+target_link_libraries(cubex_cli PUBLIC cubex_text_output cubex_spatial)
 if(NOT WIN32)
     find_path(READLINE_INCLUDE_DIR NAMES readline/readline.h)
     find_library(READLINE_LIBRARY NAMES readline)

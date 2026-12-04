@@ -117,7 +117,10 @@ std::string Coords<N>::str() const
   std::string result( "< " );
   for ( int i : { 1, 2, 3 } )
   {
-    result += numR( coord( i ), 2 );
+    const auto value = coord( i );
+    if ( value < 10 )
+      result += ' ';
+    result += std::to_string( value );
     result += " ";
   }
   result += " >";

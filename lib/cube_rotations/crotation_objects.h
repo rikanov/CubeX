@@ -67,7 +67,7 @@ constexpr Rotate<N> Rotate<N>::operator*( const Spin spin ) const
 template <cube_size N>
 std::ostream& operator<<( std::ostream& os, const Rotate<N>& slice )
 {
-  return os << slice.twister() << " [" << std::bitset<3 * N>( slice.layers() ) << "] " << slice.spin() << Color::off;
+  return os << slice.twister() << " [" << std::bitset<3 * N>( slice.layers() ) << "] " << slice.spin();
 }
 
 #endif //  ! ___CUBE_ROTATION_OBJECTS__H

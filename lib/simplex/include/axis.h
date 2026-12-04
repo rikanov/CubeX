@@ -7,9 +7,6 @@ class Axis
 {
   static constexpr const char* Facets = "FUR LDB";
 
-  static constexpr Color::Modifier Colors[7] = { Color::red,   Color::blue,  Color::yellow, Color::gray,
-                                                 Color::white, Color::green, Color::light };
-
   int m_id;
 
 public:
@@ -61,8 +58,6 @@ public:
   {
     return Facets[3 + m_id];
   }
-
-  Color::Modifier color() const;
 };
 
 static constexpr Axis _X = Axis( 1 );

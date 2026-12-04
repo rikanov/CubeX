@@ -1,10 +1,5 @@
 #include <spin.h>
 
-const Color::Modifier Spin::color() const
-{
-  return Perm3( m_id )[_Zi].color();
-}
-
 std::string Spin::str() const
 {
   std::string result;
@@ -14,17 +9,14 @@ std::string Spin::str() const
     result.push_back( perm[orient].facet() );
   }
   result.push_back( '(' );
-  result += numR( m_id, 2 );
+  if ( m_id < 10 )
+    result += ' ';
+  result += std::to_string( m_id );
   result.push_back( ')' );
   return result;
 }
 
-void Spin::plot() const
-{
-  clog_( color(), FChar, Color::off );
-}
-
 std::ostream& operator<<( std::ostream& os, const Spin& spin )
 {
-  return os << spin.color() << spin.str() << Color::off;
+  return os << spin.str();
 }

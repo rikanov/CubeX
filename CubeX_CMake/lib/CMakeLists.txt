@@ -1,6 +1,0 @@
-add_subdirectory(core)
-add_subdirectory(simplex)
-add_subdirectory(cube_parts)
-add_subdirectory(cube_rotations)
-add_subdirectory(solver)
-add_subdirectory(strategy)

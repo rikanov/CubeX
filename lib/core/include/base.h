@@ -1,7 +1,9 @@
 #ifndef CUBEX_CORE_BASE_H
 #define CUBEX_CORE_BASE_H
 
-#include <text_output.h> // Transitional dependency until Axis and CLI are revised.
+#include <cstdint>
+#include <ostream>
+#include <string>
 #include <algorithm>
 #include <cassert>
 #include <concepts>
