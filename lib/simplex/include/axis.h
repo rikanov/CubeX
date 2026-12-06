@@ -34,7 +34,7 @@ public:
 
     const int norm = 6 - iabs( m_id ) - iabs( axis.m_id );
     const int sign = ( iabs( m_id ) % 3 == iabs( axis.m_id ) - 1 ) ? 1 : -1;
-    return norm * sign * sgn( m_id * axis.m_id );
+    return norm * sign * isgn( m_id * axis.m_id );
   }
 
   constexpr operator int() const
