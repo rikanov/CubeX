@@ -12,3 +12,8 @@ add_test( NAME Turn COMMAND test_turn )
 add_executable( test_spin_lookup test_spin_lookup.cpp )
 target_link_libraries( test_spin_lookup PRIVATE cubex_algebra )
 add_test( NAME SpinLookUp COMMAND test_spin_lookup )
+
+#Spin
+add_executable( test_spin test_spin.cpp )
+target_link_libraries( test_spin PRIVATE cubex_algebra )
+add_test( NAME Spin COMMAND test_spin )
