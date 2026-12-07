@@ -124,6 +124,24 @@ constexpr bool testConjugation()
   return result;
 }
 
+constexpr bool testConjugationAutomorphism()
+{
+  bool result = true;
+
+  for ( int i = 0; i < 24 && result; ++i )
+    for ( int j = 0; j < 24 && result; ++j )
+      for ( int k = 0; k < 24 && result; ++k )
+      {
+        const Spin p( i );
+        const Spin q( j );
+        const Spin r( k );
+
+        result = ( ( p * q ) | r ) == ( ( p | r ) * ( q | r ) );
+      }
+
+  return result;
+}
+
 constexpr bool testWhat()
 {
   bool result = true;
@@ -229,6 +247,7 @@ static_assert( testComposition(), "Spin composition failed." );
 static_assert( testCompoundComposition(), "Spin compound composition failed." );
 static_assert( testInverse(), "Spin inverse failed." );
 static_assert( testConjugation(), "Spin conjugation failed." );
+static_assert( testConjugationAutomorphism(), "Spin conjugation automorphism failed." );
 static_assert( testWhat(), "Spin what failed." );
 static_assert( testWhere(), "Spin where failed." );
 static_assert( testTwistClassification(), "Spin classification failed." );
