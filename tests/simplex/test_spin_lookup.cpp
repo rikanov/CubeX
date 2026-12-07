@@ -15,6 +15,12 @@ constexpr bool referenceQuarterTurn( int axis, int id )
 
 constexpr int referenceTwist( int axis, int turn )
 {
+  if ( axis < 0 )
+  {
+    axis = -axis;
+    turn = ( 4 - turn ) % 4;
+  }
+
   int quarter = -1;
   int result = 0;
 
@@ -87,7 +93,7 @@ constexpr bool testTwist()
 {
   bool result = true;
 
-  for ( int axis = 0; axis < 4 && result; ++axis )
+  for ( int axis = -3; axis < 4 && result; ++axis )
     for ( int turn = 0; turn < 4 && result; ++turn )
       result = Lookup.twist( Axis( axis ), Turn( turn ) ) == referenceTwist( axis, turn );
 
