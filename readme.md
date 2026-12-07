@@ -33,6 +33,18 @@ Rather than providing another conventional Rubik's Cube solver, CubeX aims to es
 - GLFW
 - GCC and Clang
 
+## AI-assisted development
+
+CubeX is developed with the assistance of OpenAI's ChatGPT as a collaborative engineering tool.
+
+AI assistance is used for architectural discussions, selected implementation tasks, code reviews, testing, documentation, and development infrastructure.
+
+The original mathematical model, algorithmic concepts, and overall project direction originate from the author. All design decisions, acceptance of AI-generated contributions, and responsibility for the resulting software remain with the author.
+
+The project emphasizes mathematical correctness, understanding of the implementation, maintainability, and automated verification, regardless of whether individual contributions are human-written or AI-assisted.
+
+### Implementation can be delegated; understanding and responsibility cannot.
+
 ## License
 
 CubeX is free and open-source software licensed under the GNU General Public License, version 3 (GPLv3).
@@ -45,4 +57,4 @@ CubeX is currently under active development.
 
 The long-term objective is to deliver a complete, reliable, well-tested, and well-documented open-source framework for Rubik's Cube solving and strategy development.
 
-# Mathematics first. Optimization second. Quality throughout.
+### Mathematics first. Optimization second. Quality throughout.
