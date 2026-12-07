@@ -11,7 +11,8 @@ public:
   constexpr Turn() : m_id( 0 )
   {
   }
-  constexpr Turn( const uint8_t& id ) : m_id( id )
+
+  constexpr Turn( int id ) : m_id( ( id % 4 + 4 ) % 4 )
   {
   }
 

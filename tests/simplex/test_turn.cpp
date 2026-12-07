@@ -5,6 +5,19 @@
 
 namespace
 {
+constexpr bool testNormalization()
+{
+  bool result = true;
+
+  for ( int id = -128; id <= 127 && result; ++id )
+  {
+    const int normalized = Turn( id ).id();
+
+    result = normalized >= 0 && normalized < 4 && ( id - normalized ) % 4 == 0;
+  }
+
+  return result;
+}
 
 constexpr bool testRepresentation()
 {
@@ -112,6 +125,7 @@ bool testStreamOutput()
 
 } // namespace
 
+static_assert( testNormalization(), "Turn normalization failed." );
 static_assert( testRepresentation(), "Turn representation failed" );
 static_assert( testAddition(), "Turn addition failed" );
 static_assert( testIdentity(), "Turn identity failed" );
