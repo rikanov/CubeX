@@ -1,1 +1,2 @@
-# Test targets will be added after the mathematical contracts are documented.
+add_subdirectory( core )
+add_subdirectory( simplex )

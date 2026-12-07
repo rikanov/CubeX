@@ -27,8 +27,9 @@ constexpr void CPositionLookUp<N>::init()
   cube_positions( x, y, z, N )
   {
     Coords<N> next( x, y, z );
-    all_spin( spin )
+    for ( int id = 0; id < 24; ++id )
     {
+      const Spin spin( id );
       m_coords[next.id()][spin.id()] = next * spin;
     }
   }

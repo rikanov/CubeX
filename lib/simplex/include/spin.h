@@ -1,9 +1,11 @@
-#ifndef ___CUBE_SPIN__H
-#define ___CUBE_SPIN__H
+#ifndef CUBEX_SIMPLEX_SPIN_H
+#define CUBEX_SIMPLEX_SPIN_H
 
 #include <spin_lookup.h>
-
-#define all_spin( spin ) for ( Spin spin( 0 ); spin.id() < 24; ++spin )
+#include <cassert>
+#include <cstdint>
+#include <ostream>
+#include <string>
 
 class Spin
 {
@@ -16,8 +18,9 @@ public:
   {
   }
 
-  constexpr explicit Spin( const uint8_t& cid ) : m_id( cid )
+  constexpr explicit Spin( int cid ) : m_id( cid )
   {
+    assert( cid >= 0 && cid < 24 );
   }
 
   constexpr Spin( const Axis axis, const Turn turn ) : m_id( LookUp.twist( axis, turn ) )
@@ -42,11 +45,6 @@ public:
   constexpr Spin operator|( const Spin& spin ) const
   {
     return spin.inv() * *this * spin;
-  }
-
-  constexpr Spin operator++()
-  {
-    return Spin( m_id++ );
   }
 
   constexpr Spin inv() const
@@ -84,4 +82,4 @@ public:
 
 std::ostream& operator<<( std::ostream&, const Spin& );
 
-#endif //  ! ___CUBE_SPIN__H
+#endif // CUBEX_SIMPLEX_SPIN_H

@@ -44,8 +44,9 @@ CPosition<N> CFrame<N>::whereIs( const Coords<N>& pos ) const
 template <cube_size N>
 Spin CFrame<N>::whatIs( const Coords<N>& pos ) const
 {
-  all_spin( spin )
+  for ( int id = 0; id < 24; ++id )
   {
+    const Spin spin( id );
     if ( whereIs( pos * spin ).state() == spin.inv() )
     {
       return spin.inv();

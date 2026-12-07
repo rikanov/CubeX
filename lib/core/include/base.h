@@ -21,16 +21,8 @@ using cube_size = const std::size_t;
   return x < 0 ? -x : x;
 }
 
-static_assert( iabs( -3 ) == 3 );
-static_assert( iabs( -2 ) == 2 );
-static_assert( iabs( -1 ) == 1 );
-static_assert( iabs( 0 ) == 0 );
-static_assert( iabs( 1 ) == 1 );
-static_assert( iabs( 2 ) == 2 );
-static_assert( iabs( 3 ) == 3 );
-
 template <std::integral Type>
-[[nodiscard]] constexpr int sgn( Type x ) noexcept
+[[nodiscard]] constexpr int isgn( Type x ) noexcept
 {
   if constexpr ( std::is_signed_v<Type> )
   {
