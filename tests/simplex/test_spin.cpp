@@ -4,6 +4,8 @@
 #include <iostream>
 #include <sstream>
 #include <string>
+#include <type_traits>
+#include <utility>
 
 namespace
 {
@@ -124,22 +126,32 @@ constexpr bool testConjugation()
   return result;
 }
 
-constexpr bool testConjugationAutomorphism()
+// Verify the automorphism property for a fixed conjugating
+// orientation to keep each constant evaluation bounded.
+constexpr bool testConjugationAutomorphism( int k )
 {
   bool result = true;
 
+  const Spin r( k );
+
   for ( int i = 0; i < 24 && result; ++i )
     for ( int j = 0; j < 24 && result; ++j )
-      for ( int k = 0; k < 24 && result; ++k )
-      {
-        const Spin p( i );
-        const Spin q( j );
-        const Spin r( k );
+    {
+      const Spin p( i );
+      const Spin q( j );
 
-        result = ( ( p * q ) | r ) == ( ( p | r ) * ( q | r ) );
-      }
+      result = ( ( p * q ) | r ) == ( ( p | r ) * ( q | r ) );
+    }
 
   return result;
+}
+
+// Evaluate each conjugating orientation independently
+// to avoid compiler-specific constexpr step limits.
+template <int... Ids>
+constexpr bool testAllConjugations( std::integer_sequence<int, Ids...> )
+{
+  return ( std::bool_constant<testConjugationAutomorphism( Ids )>::value && ... );
 }
 
 constexpr bool testWhat()
@@ -247,7 +259,7 @@ static_assert( testComposition(), "Spin composition failed." );
 static_assert( testCompoundComposition(), "Spin compound composition failed." );
 static_assert( testInverse(), "Spin inverse failed." );
 static_assert( testConjugation(), "Spin conjugation failed." );
-static_assert( testConjugationAutomorphism(), "Spin conjugation automorphism failed." );
+static_assert( testAllConjugations( std::make_integer_sequence<int, 24>{} ), "Spin conjugation automorphism failed." );
 static_assert( testWhat(), "Spin what failed." );
 static_assert( testWhere(), "Spin where failed." );
 static_assert( testTwistClassification(), "Spin classification failed." );
