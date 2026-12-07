@@ -22,7 +22,7 @@ using cube_size = const std::size_t;
 }
 
 template <std::integral Type>
-[[nodiscard]] constexpr int sgn( Type x ) noexcept
+[[nodiscard]] constexpr int isgn( Type x ) noexcept
 {
   if constexpr ( std::is_signed_v<Type> )
   {
