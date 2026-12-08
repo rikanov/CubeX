@@ -1,67 +1,109 @@
 # Development guidelines
 
+## Development philosophy
+
+CubeX is a software engineering, mathematical exploration and self-directed learning project. Its goals are to develop a mathematically sound Rubik's Cube solving framework, explore original algorithmic ideas and deepen the author's knowledge of mathematics and modern C++.
+
+The development process is valuable in its own right. Correctness, understanding and maintainability take precedence over delivery speed. Challenging problems provide opportunities for both independent discovery and the acquisition of new knowledge.
+
 ## Architecture
 
-- `lib/`: mathematical model, algebra, solver and strategy development.
-- `app/`: application coordination, terminal I/O and graphical rendering.
-- `docs/`: mathematical and architectural documentation.
-- `tests/`: automated tests registered with CTest.
+-   `lib/`: mathematical model, algebra, solver and strategy development.
+-   `app/`: application coordination, terminal I/O and graphical rendering.
+-   `docs/`: mathematical and architectural documentation.
+-   `tests/`: automated tests registered with CTest.
 
 The mathematical library must not depend on application modules or external UI libraries. Plain string representations and standard stream operators are permitted in the library; terminal-specific formatting belongs to the CLI.
 
-Prefer small algebraic value types, composition over inheritance, and zero-cost abstractions. Apply SOLID, KISS, DRY and YAGNI pragmatically. Optimize based on measurements rather than speculation.
+Prefer small algebraic value types, composition over inheritance and zero-cost abstractions. Apply SOLID, KISS, DRY and YAGNI pragmatically.
 
-## Branches and continuous integration
+## Development lifecycle
 
-| Branch pattern | Purpose | CI on push |
-| --- | --- | --- |
-| `main` | Stable integration branch | Yes |
-| `feature/**` | New functionality | Yes |
-| `fix/**` | Bug fixes | Yes |
-| `refactor/**` | Structural changes | Yes |
-| `test/**` | Automated tests | Yes |
-| `docs/**` | Documentation | No |
-| `chore/**` | Repository maintenance | No |
+Each component follows a five-stage development cycle. The stages are iterative rather than strictly linear: discoveries during verification or review may require revisiting the specification or implementation.
 
-Pull requests targeting `main` trigger CI regardless of the source branch name. Manual workflow dispatch is also configured. Merge only after all required checks pass. Configure branch protection or a ruleset to enforce this policy.
+### 1. Specification & Design
 
-## Commit messages
+-   Clarify the mathematical and computational role of the component.
+-   Define its interface, invariants, preconditions and expected behaviour.
+-   Consider future use cases without introducing premature abstractions.
+-   Implement the component where necessary.
 
-Use Conventional Commits: `<type>(<optional scope>): <description>`.
+### 2. Self-Review & Refinement
 
-| Prefix | Purpose |
-| --- | --- |
-| `feat:` | New functionality |
-| `fix:` | Bug fixes |
-| `refactor:` | Structural changes without intended functional changes |
-| `build:` | Build system and dependencies |
-| `ci:` | Continuous integration configuration |
-| `test:` | Automated tests |
-| `docs:` | Documentation |
-| `perf:` | Performance improvements |
-| `style:` | Formatting without semantic changes |
-| `chore:` | Other maintenance |
+-   Review the implementation, including AI-assisted critical review where useful.
+-   Examine mathematical correctness, readability and maintainability.
+-   Correct defects, simplify the implementation and refine the interface.
+-   Build the revised implementation and run existing tests before committing the implementation changes separately from new tests.
 
-Examples:
+### 3. Verification & Testing
 
-```text
-refactor: decouple mathematical library from CLI
-build: migrate to target-based CMake configuration
-ci: configure development branch builds
-test: verify orientation composition
-docs: document development conventions
-```
+-   Derive tests from the specification rather than from implementation details.
+-   Use independent reference models wherever practical.
+-   Prefer exhaustive verification when the state space permits it.
+-   Combine compile-time and runtime verification as appropriate.
+-   Ensure runtime failures remain detectable in Release builds.
+-   Commit new tests separately from implementation changes.
 
-Keep commits focused and use concise English descriptions.
+### 4. Continuous Integration
 
-## Formatting and verification
+Continuous integration provides a reproducible integration gate, complementing local review and verification rather than replacing them.
 
-Use the repository's `.clang-format` and `.clang-tidy` configurations. Match the formatter version used by CI when checking formatting. Review staged changes before committing.
+The required checks comprise source formatting and builds with GCC and Clang in both Debug and Release configurations. Automated runtime tests should also execute through CTest in every build configuration; successful compilation alone does not establish that runtime tests passed.
 
-Use C++20 and target-based CMake. Verify both the application build and the standalone mathematical library build. CI currently builds with GCC and Clang in Debug and Release configurations.
+Development takes place on dedicated branches. Changes enter `main` through pull requests after all required checks pass and review conversations are resolved. The branch must be up to date with `main` before merging. Changes introduced by updating the branch must be covered by fresh checks.
 
-Keep automated tests outside `app/main.cpp`. Use CTest to register test executables and ensure failures remain detectable in Release builds. Add CTest execution to CI as the test suite is introduced.
+Pull requests should describe the purpose, important design decisions, verification performed and known limitations. Prefer a conventional merge commit to preserve the development history. Keep the local integration branch synchronized after merging.
+
+For branch names, commit conventions, commands, configuration details and troubleshooting, see the [Development handbook](development_howto.md).
+
+### 5. Post-Review & Learning
+
+-   Revisit unfamiliar language features, mathematical tools and engineering techniques encountered during development.
+-   Understand why each technique works, what limitations it has and which alternatives exist.
+-   Explore possible applications elsewhere in the project.
+-   Evaluate the development decisions and incorporate lessons into subsequent cycles.
+
+Self-review primarily improves the software; post-review primarily develops the author's understanding. A successful merge completes integration, but not necessarily the learning process.
+
+## AI-assisted development
+
+CubeX uses OpenAI's ChatGPT as a collaborative engineering and educational tool. The original mathematical model, algorithmic concepts and project direction originate from the author.
+
+The following principles govern AI assistance:
+
+-   **Transparency:** openly acknowledge AI contributions and describe their role.
+-   **Human ownership:** the author retains control over design decisions, acceptance of contributions and responsibility for the software.
+-   **Critical evaluation:** AI-generated suggestions may be incorrect and must be reviewed rather than accepted on authority.
+-   **Independent verification:** human-written and AI-generated code are subject to the same quality requirements. Reference models should be independent of the implementation being tested.
+-   **Knowledge acquisition:** AI assistance should support understanding, not substitute for it. Accepted implementations must be understood by the author.
+-   **Creative autonomy:** preserve opportunities for independent mathematical and algorithmic discovery. Delegate routine implementation where appropriate, without delegating the intellectual goals of the project.
+
+  -------------------------------------------------------------------------------------------------------
+  Development stage                   Role of AI assistance
+  ----------------------------------- -------------------------------------------------------------------
+  Specification & Design              Discuss concepts, challenge assumptions and explore alternatives.
+
+  Self-Review & Refinement            Identify defects, analyse contracts and suggest improvements.
+
+  Verification & Testing              Propose test cases, reference models and verification techniques.
+
+  Continuous Integration              Assist with infrastructure, diagnostics and documentation.
+
+  Post-Review & Learning              Explain unfamiliar techniques and explore further applications.
+  -------------------------------------------------------------------------------------------------------
+
+AI assistance is not primarily intended to maximize development speed. It should improve the quality of engineering decisions and deepen understanding. Incorrect suggestions and their corrections are valuable learning opportunities; AI review is not independent proof of correctness.
+
+> Implementation can be delegated; understanding and responsibility cannot.
+
+## Quality principles
+
+Use C++20 and target-based CMake. Verify both the application build and the standalone mathematical library build. Use the repository's `.clang-format` and `.clang-tidy` configurations and review staged changes before committing.
+
+Keep automated tests outside `app/main.cpp` and register them with CTest. Prefer clear contracts, simple representations and measurable performance improvements over speculative optimization.
 
 ## Documentation
 
-Write documentation in English. Explain mathematical concepts, invariants and cross-module relationships in Markdown. Keep header comments concise and focused on non-obvious contracts. Prefer readable implementations over comments explaining individual implementation steps.
+Write documentation and commit messages in English. Explain mathematical concepts, invariants, design rationale and cross-module relationships in Markdown. Keep header comments concise and focused on non-obvious contracts. Prefer readable implementations over comments explaining individual implementation steps.
+
+Maintain this document as the methodological reference and the [Development handbook](development_howto.md) as the operational reference. Avoid duplicating instructions between them.
