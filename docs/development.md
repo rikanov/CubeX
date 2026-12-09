@@ -17,6 +17,18 @@ The mathematical library must not depend on application modules or external UI l
 
 Prefer small algebraic value types, composition over inheritance and zero-cost abstractions. Apply SOLID, KISS, DRY and YAGNI pragmatically.
 
+### Value semantics and functional transformations
+
+Mathematical value types should favor non-mutating operations that return new values. Interfaces should reflect mathematical semantics as closely as practical.
+
+- Prefer `const` member functions for non-mutating operations.
+- Use `constexpr` wherever appropriate.
+- Use `[[nodiscard]]` when discarding a returned value is likely to indicate a programming error.
+- Introduce mutating alternatives only when justified by concrete requirements.
+- Prefer readable implementations over speculative performance optimizations.
+
+These principles apply primarily to mathematical value types. Stateful components may modify their internal state when required by their responsibilities.
+
 ## Development lifecycle
 
 Each component follows a five-stage development cycle. The stages are iterative rather than strictly linear: discoveries during verification or review may require revisiting the specification or implementation.
