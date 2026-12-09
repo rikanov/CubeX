@@ -280,6 +280,29 @@ constexpr bool testAllSampleRotations( std::integer_sequence<size_t, Ns...> )
   return ( std::bool_constant<testSampleRotations<Ns>()>::value && ... );
 }
 
+template <size_t N>
+constexpr bool testMultiAxisSetPreservation()
+{
+  bool result = true;
+
+  for ( auto am : sampleMasks<N>() )
+    for ( auto bm : sampleMasks<N>() )
+      for ( int id = 0; id < 24 && result; ++id )
+      {
+        const Layers<N> a( am );
+        const Layers<N> b( bm );
+        const Spin spin( id );
+
+        const auto ra = a.rotate( spin );
+        const auto rb = b.rotate( spin );
+
+        result = ( a | b ).rotate( spin ).mask() == ( ra | rb ).mask() &&
+                 ( a & b ).rotate( spin ).mask() == ( ra & rb ).mask();
+      }
+
+  return result;
+}
+
 // Runtime verification.
 
 template <size_t N>
@@ -298,7 +321,10 @@ bool testRuntime()
   if ( !properties )
     std::cerr << "Layers<" << N << ">: rotation properties failed.\n";
 
-  return singleAxis && preservation && properties;
+  const bool multiAxis = testMultiAxisSetPreservation<N>();
+  if ( !multiAxis )
+    std::cerr << "Layers<" << N << ">: multi-axis set preservation failed.\n";
+  return singleAxis && preservation && properties && multiAxis;
 }
 
 template <size_t... Ns>
