@@ -1,73 +1,101 @@
-#ifndef ___CUBE_ROTATION_OBJECTS__H
-#define ___CUBE_ROTATION_OBJECTS__H
+#ifndef CUBEX_SPATIAL_CROTATION_H
+#define CUBEX_SPATIAL_CROTATION_H
 
-#include <spin.h>
+#include <base.h>
 #include <clayers.h>
-#include <bitset>
+#include <spin.h>
+#include <stdexcept>
 
 template <cube_size N>
-class Rotate
+class CRotation
 {
-  Layers<N> m_layers;
-  Spin m_spin;
+  static_assert( N >= 2 && N <= 7 );
+
+  RotID m_id = 0;
 
 public:
-  constexpr Rotate() = default;
-  constexpr Rotate( const Layers<N> layers, const Spin spin );
-  constexpr Rotate( const Layers<N> layers, const Turn turn );
+  constexpr CRotation() = default;
 
-  size_t layers() const;
-  Layer layer() const;
-  Axis twister() const;
-  Spin spin() const;
+  constexpr explicit CRotation( RotID id )
+  {
+    if ( id > 9 * N )
+      throw std::out_of_range( "Invalid rotation ID" );
 
-  constexpr Rotate operator*( const Spin spin ) const;
+    m_id = id;
+  }
+
+  constexpr CRotation( Axis axis, LayerID layerID, Turn turn )
+  {
+    if ( int( axis ) < -3 || int( axis ) > 3 || int( axis ) == 0 || layerID >= N )
+      throw std::invalid_argument( "Invalid rotation components" );
+
+    if ( axis.reverted() )
+    {
+      axis = axis.inv();
+      layerID = N - 1 - layerID;
+      turn = Turn( -int( turn.id() ) );
+    }
+
+    if ( turn.id() != 0 )
+      m_id = 3 * N * ( int( axis ) - 1 ) + 3 * layerID + turn.id();
+  }
+
+  [[nodiscard]] constexpr RotID id() const
+  {
+    return m_id;
+  }
+
+  [[nodiscard]] constexpr bool isEmpty() const
+  {
+    return m_id == 0;
+  }
+
+  [[nodiscard]] constexpr Axis axis() const
+  {
+    return isEmpty() ? _NA : Axis( ( m_id - 1 ) / ( 3 * N ) + 1 );
+  }
+
+  [[nodiscard]] constexpr LayerID layerID() const
+  {
+    return isEmpty() ? 0 : ( ( m_id - 1 ) / 3 ) % N;
+  }
+
+  [[nodiscard]] constexpr Turn turn() const
+  {
+    return Turn( isEmpty() ? 0 : ( m_id - 1 ) % 3 + 1 );
+  }
+
+  [[nodiscard]] constexpr Layers<N> layers() const
+  {
+    return isEmpty() ? Layers<N>() : Layers<N>( axis(), 1u << layerID() );
+  }
+
+  [[nodiscard]] constexpr Spin spin() const
+  {
+    return isEmpty() ? Spin() : Spin( axis(), turn() );
+  }
+
+  [[nodiscard]] constexpr CRotation rotate( Spin spin ) const
+  {
+    CRotation result;
+
+    if ( !isEmpty() )
+      result = CRotation( spin.what( axis() ), layerID(), turn() );
+
+    return result;
+  }
+
+  [[nodiscard]] constexpr CRotation inv() const
+  {
+    CRotation result;
+
+    if ( !isEmpty() )
+      result = CRotation( axis(), layerID(), Turn( -int( turn().id() ) ) );
+
+    return result;
+  }
+
+  [[nodiscard]] constexpr bool operator==( const CRotation& ) const = default;
 };
 
-template <cube_size N>
-constexpr Rotate<N>::Rotate( const Layers<N> layers, const Spin spin ) : m_layers( layers ), m_spin( spin )
-{
-}
-
-template <cube_size N>
-constexpr Rotate<N>::Rotate( const Layers<N> layers, const Turn turn ) : m_layers( layers ), m_spin( Spin( _X, turn ) )
-{
-}
-
-template <cube_size N>
-size_t Rotate<N>::layers() const
-{
-  return m_layers.id() << N * ( twister() - 1 );
-}
-
-template <cube_size N>
-Layer Rotate<N>::layer() const
-{
-  return m_layers.id();
-}
-
-template <cube_size N>
-Axis Rotate<N>::twister() const
-{
-  return m_spin.twister();
-}
-
-template <cube_size N>
-Spin Rotate<N>::spin() const
-{
-  return m_spin;
-}
-
-template <cube_size N>
-constexpr Rotate<N> Rotate<N>::operator*( const Spin spin ) const
-{
-  return Rotate<N>( spin.where( twister() ) < 0 ? m_layers.reverse() : m_layers, m_spin | spin );
-}
-
-template <cube_size N>
-std::ostream& operator<<( std::ostream& os, const Rotate<N>& slice )
-{
-  return os << slice.twister() << " [" << std::bitset<3 * N>( slice.layers() ) << "] " << slice.spin();
-}
-
-#endif //  ! ___CUBE_ROTATION_OBJECTS__H
+#endif
