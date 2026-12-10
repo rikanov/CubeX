@@ -1,3 +1,11 @@
 add_executable( test_layers test_layers.cpp )
 target_link_libraries( test_layers PRIVATE cubex_spatial )
 add_test( NAME Layers COMMAND test_layers )
+
+add_executable( test_cposition_lookup test_CPositionLookUp.cpp )
+target_link_libraries( test_cposition_lookup PRIVATE cubex_spatial )
+add_test( NAME CPositionLookUp COMMAND test_cposition_lookup )
+
+add_executable( test_cposition test_CPosition.cpp )
+target_link_libraries( test_cposition PRIVATE cubex_spatial )
+add_test( NAME CPosition COMMAND test_cposition )
