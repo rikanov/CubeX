@@ -1,54 +1,53 @@
-#ifndef ___CUBELET_POSITION__H
-#define ___CUBELET_POSITION__H
+#ifndef CUBEX_SPATIAL_CPOSITION_H
+#define CUBEX_SPATIAL_CPOSITION_H
 
 #include <cposition_lookup.h>
-#include <crotation_objects.h>
 
 template <cube_size N>
 class CPosition
 {
-  static constexpr CPositionLookUp<N> LookUp = 0;
+  static constexpr CPositionLookUp<N> LookUp{};
 
-private:
-  Coords<N> m_coords;
-  Spin m_state;
+  PosID m_id = 0;
+  Spin m_spin;
 
 public:
-  constexpr CPosition();
-  constexpr CPosition( const uint8_t x, const uint8_t y, const uint8_t z );
+  constexpr CPosition() = default;
 
-  constexpr Coords<N> coords() const
+  constexpr explicit CPosition( PosID id, Spin spin = Spin() ) : m_id( id ), m_spin( spin )
   {
-    return m_coords;
-  }
-  constexpr Spin state() const
-  {
-    return m_state;
+    assert( id < N * N * N );
   }
 
-  constexpr void operator*=( const Rotate<N>& rotation );
-  std::string str() const;
+  [[nodiscard]] constexpr PosID id() const
+  {
+    return m_id;
+  }
+
+  [[nodiscard]] constexpr Spin state() const
+  {
+    return m_spin;
+  }
+
+  [[nodiscard]] constexpr Layers<N> layers() const
+  {
+    return LookUp.layers( m_id );
+  }
+
+  [[nodiscard]] constexpr CPosition rotate( Spin spin ) const
+  {
+    return CPosition( LookUp.rotate( spin, m_id ), spin * m_spin );
+  }
+
+  [[nodiscard]] constexpr CPosition rotate( Layers<N> layers, Spin spin ) const
+  {
+    CPosition result = *this;
+
+    if ( !( this->layers() & layers ).isEmpty() )
+      result = rotate( spin );
+
+    return result;
+  }
 };
 
-template <cube_size N>
-constexpr CPosition<N>::CPosition() : m_coords( 0 ), m_state( 0 )
-{
-}
-
-template <cube_size N>
-constexpr CPosition<N>::CPosition( const uint8_t x, const uint8_t y, const uint8_t z )
-    : m_coords( Coords<N>( x, y, z ) ), m_state( 0 )
-{
-}
-
-template <cube_size N>
-constexpr void CPosition<N>::operator*=( const Rotate<N>& rotation )
-{
-  if ( m_coords.layers() & rotation.layers() )
-  {
-    m_coords = LookUp( m_coords.id(), rotation.spin() );
-    m_state *= rotation.spin();
-  }
-}
-
-#endif //  ! ___CUBELET_POSITION__H
+#endif // CUBEX_SPATIAL_CPOSITION_H
