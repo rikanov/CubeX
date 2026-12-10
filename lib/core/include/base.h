@@ -15,6 +15,10 @@
 // Immutable cube dimension, determined at compile time or construction.
 using cube_size = const std::size_t;
 
+// Identifiers for cube positions and elementary rotations.
+using PosID = uint16_t; // Position index in [0, N^3 - 1].
+using RotID = uint8_t;  // Rotation index in [0, 9*N]; 0 denotes the empty rotation.
+
 // Precondition: the absolute value of x is representable as int.
 [[nodiscard]] constexpr int iabs( int x ) noexcept
 {
