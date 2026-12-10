@@ -77,41 +77,30 @@ bool testRotations()
   return result;
 }
 
-// Every single-axis layer subset, including empty, for every position,
-// orientation and spin. The temporary interface also accepts arbitrary spins.
+// Every elementary rotation, including the empty rotation.
 template <size_t N>
 bool testConditionalRotations()
 {
   bool result = true;
-  constexpr uint32_t AxisMask = ( 1u << N ) - 1;
-  constexpr uint32_t FullMask = ( 1u << ( 3 * N ) ) - 1;
+  constexpr int twists[3][4] = { { 0, 3, 12, 15 }, { 0, 8, 6, 2 }, { 0, 13, 18, 7 } };
   for ( PosID id = 0; id < N * N * N && result; ++id )
     for ( int s = 0; s < 24 && result; ++s )
-      for ( int t = 0; t < 24 && result; ++t )
+      for ( int r = 0; r <= 9 * N && result; ++r )
       {
         const CPosition<N> position( id, Spin( s ) );
-        const Spin spin( t );
-        const uint32_t occupied = referenceMask<N>( id );
-        const PosID expected = referenceRotate<N>( t, id );
-        const int state = reference::compose( t, s );
-        const auto check = [&]( uint32_t mask )
-        {
-          const bool affected = ( occupied & mask ) != 0;
-          const auto rotated = position.rotate( Layers<N>( mask ), spin );
-          const bool ok =
-              matches( rotated, affected ? expected : id, affected ? state : s ) && matches( position, id, s );
-          if ( !ok )
-            std::cerr << "CPosition<" << N << ">: conditional rotation failed, position " << id << ", state " << s
-                      << ", spin " << t << ", mask " << mask << '\n';
-          return ok;
-        };
-        for ( size_t axis = 0; axis < 3 && result; ++axis )
-          for ( uint32_t mask = 0; mask <= AxisMask && result; ++mask )
-            result = check( mask << ( axis * N ) );
-        // Representative multi-axis masks, not exhaustive over all 2^(3*N) masks.
-        if ( result )
-          result = check( FullMask ) && check( FullMask ^ occupied ) && check( occupied ) &&
-                   check( FullMask & 0x55555555u ) && check( FullMask & 0xAAAAAAAAu );
+        const CRotation<N> rotation{ RotID( r ) };
+        const size_t axis = r == 0 ? 0 : ( r - 1 ) / ( 3 * N );
+        const size_t layer = r == 0 ? 0 : ( ( r - 1 ) / 3 ) % N;
+        const int turn = r == 0 ? 0 : ( r - 1 ) % 3 + 1;
+        const int spin = twists[axis][turn];
+        const bool affected = r != 0 && ( referenceMask<N>( id ) & ( 1u << ( axis * N + layer ) ) ) != 0;
+        const auto rotated = position.rotate( rotation );
+        result = matches( rotated, affected ? referenceRotate<N>( spin, id ) : id,
+                          affected ? reference::compose( spin, s ) : s ) &&
+                 matches( position, id, s ) && matches( rotated.rotate( rotation.inv() ), id, s );
+        if ( !result )
+          std::cerr << "CPosition<" << N << ">: conditional rotation failed, position " << id << ", state " << s
+                    << ", rotation " << r << '\n';
       }
   return result;
 }

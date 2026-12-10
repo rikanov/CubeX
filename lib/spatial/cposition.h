@@ -2,6 +2,7 @@
 #define CUBEX_SPATIAL_CPOSITION_H
 
 #include <cposition_lookup.h>
+#include <crotation.h>
 
 template <cube_size N>
 class CPosition
@@ -39,12 +40,12 @@ public:
     return CPosition( LookUp.rotate( spin, m_id ), spin * m_spin );
   }
 
-  [[nodiscard]] constexpr CPosition rotate( Layers<N> layers, Spin spin ) const
+  [[nodiscard]] constexpr CPosition rotate( const CRotation<N>& rot ) const
   {
     CPosition result = *this;
 
-    if ( !( this->layers() & layers ).isEmpty() )
-      result = rotate( spin );
+    if ( !( this->layers() & rot.layers() ).isEmpty() )
+      result = rotate( rot.spin() );
 
     return result;
   }
