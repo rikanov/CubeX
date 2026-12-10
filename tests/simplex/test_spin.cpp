@@ -1,5 +1,5 @@
 #include <spin.h>
-#include "../core/reference_orientation.h"
+#include "../reference_orientation.h"
 
 #include <iostream>
 #include <sstream>
