@@ -9,3 +9,11 @@ add_test( NAME CPositionLookUp COMMAND test_cposition_lookup )
 add_executable( test_cposition test_CPosition.cpp )
 target_link_libraries( test_cposition PRIVATE cubex_spatial )
 add_test( NAME CPosition COMMAND test_cposition )
+
+add_executable( test_crotation test_CRotation.cpp )
+target_link_libraries( test_crotation PRIVATE cubex_spatial )
+add_test( NAME CRotation COMMAND test_crotation )
+
+add_executable( test_corbit test_COrbit.cpp )
+target_link_libraries( test_corbit PRIVATE cubex_spatial )
+add_test( NAME COrbit COMMAND test_corbit )
