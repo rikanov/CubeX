@@ -1,5 +1,5 @@
 #include <permutation3.h>
-#include "reference_orientation.h"
+#include "../reference_orientation.h"
 
 namespace
 {

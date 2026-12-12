@@ -4,6 +4,8 @@
 #include <bit>
 #include <cassert>
 #include <cstddef>
+#include <concepts>
+#include <utility>
 #include <cstdint>
 #include <initializer_list>
 #include <limits>
@@ -59,6 +61,37 @@ public:
   {
     assert( bit < Capacity );
     return ( m_data & ( std::uint64_t( 1 ) << bit ) ) != 0;
+  }
+
+  // Returns the number of set bits below the given bit index.
+  [[nodiscard]] constexpr int rank( std::size_t bit ) const noexcept
+  {
+    assert( bit < Capacity );
+    const Type mask = static_cast<Type>( ( std::uint64_t( 1 ) << bit ) - 1 );
+    return std::popcount( static_cast<Type>( m_data & mask ) );
+  }
+
+  // Returns the image of the set under the given mapping.
+  template <typename F>
+    requires std::invocable<F&, int> && std::same_as<std::invoke_result_t<F&, int>, int>
+  [[nodiscard]] constexpr BitSet map( F func ) const
+  {
+    BitSet source( *this );
+    BitSet result;
+    while ( !source.empty() )
+    {
+      const int bit = func( static_cast<int>( source.pop() ) );
+      assert( bit >= 0 && static_cast<std::size_t>( bit ) < Capacity );
+      result.add( static_cast<std::size_t>( bit ) );
+    }
+    return result;
+  }
+
+  template <typename F>
+    requires std::invocable<F&, int> && std::same_as<std::invoke_result_t<F&, int>, int>
+  [[nodiscard]] friend constexpr BitSet operator*( F func, const BitSet& set )
+  {
+    return set.map( std::move( func ) );
   }
 
   [[nodiscard]] constexpr bool isLowBound( std::uint8_t id ) const noexcept
