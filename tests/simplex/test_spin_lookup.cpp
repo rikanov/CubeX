@@ -1,5 +1,5 @@
 #include <spin_lookup.h>
-#include "../core/reference_orientation.h"
+#include "../reference_orientation.h"
 
 namespace
 {
