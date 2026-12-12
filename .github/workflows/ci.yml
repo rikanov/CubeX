@@ -62,10 +62,6 @@ jobs:
             ninja-build \
             g++ \
             clang \
-            libglfw3-dev \
-            libgl1-mesa-dev \
-            libreadline-dev \
-            libncurses-dev
 
       - name: Select compiler
         run: |
@@ -82,3 +78,6 @@ jobs:
 
       - name: Build
         run: cmake --build build --parallel
+
+      - name: Test
+        run: ctest --test-dir build --output-on-failure --no-tests=error
