@@ -20,6 +20,7 @@ using PosID = uint16_t;   // Position index in [0, N^3 - 1].
 using RotID = uint8_t;    // Rotation index in [0, 9*N]; 0 denotes the empty rotation.
 using LayerID = uint8_t;  // Layer index in [0, N - 1].
 using SpinSet = uint32_t; // Set of Spin IDs encoded as a 24-bit mask.
+using PermID = uint8_t;   // Permutation index for up to 5 elements, in [0, 119].
 
 // Precondition: the absolute value of x is representable as int.
 [[nodiscard]] constexpr int iabs( int x ) noexcept
