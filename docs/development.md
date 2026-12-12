@@ -77,6 +77,29 @@ For branch names, commit conventions, commands, configuration details and troubl
 
 Self-review primarily improves the software; post-review primarily develops the author's understanding. A successful merge completes integration, but not necessarily the learning process.
 
+### Performance and Optimization
+
+Performance is an important engineering consideration, but it must not take precedence over mathematical correctness, clarity, and verifiability.
+
+Avoiding premature optimization does not imply avoiding thorough design. Mathematical exploration, algorithmic experiments, and the evaluation of alternative representations are encouraged during the Specification & Design phase. Rejected ideas and negative experimental results are valuable outcomes of this process.
+
+The YAGNI principle limits unnecessary implementation complexity, not intellectual exploration.
+
+Optimization shall follow these principles:
+
+- **Correctness first.** Establish a working and verified implementation before introducing performance-driven complexity.
+- **Evidence-based decisions.** Optimization must address an identified performance requirement or a measurable bottleneck.
+- **Separate development tasks.** Performance optimization shall be handled through dedicated development tickets.
+- **Behavioral preservation.** Optimization must preserve the public interface, documented contract, and externally observable behavior of the component.
+- **Regression verification.** All existing correctness tests must continue to pass without weakening their requirements.
+- **Measurable improvement.** Performance gains must be demonstrated through reproducible comparative measurements.
+- **Proportional complexity.** Additional implementation complexity and resource consumption must be justified by the achieved improvement.
+
+A straightforward reference implementation should be retained when it provides an independent means of verifying an optimized algorithm.
+
+Optimization is not an end in itself. Its purpose is to improve a working solution without compromising its correctness, maintainability, or mathematical integrity.
+> Explore freely. Design carefully. Implement simply. Verify rigorously. Optimize deliberately.
+
 ## AI-assisted development
 
 CubeX uses OpenAI's ChatGPT as a collaborative engineering and educational tool. The original mathematical model, algorithmic concepts and project direction originate from the author.

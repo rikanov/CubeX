@@ -7,3 +7,13 @@ add_test( NAME Base COMMAND test_base )
 add_executable( test_perm3 test_perm3.cpp )
 target_link_libraries( test_perm3 PRIVATE cubex_algebra )
 add_test( NAME Perm3 COMMAND test_perm3 )
+
+# BitSet
+add_executable( test_bitset test_BitSet.cpp )
+target_link_libraries( test_bitset PRIVATE cubex_core )
+add_test( NAME BitSet COMMAND test_bitset )
+
+# Factorial encoding
+add_executable( test_factorial test_Factorial.cpp )
+target_link_libraries( test_factorial PRIVATE cubex_core )
+add_test( NAME Factorial COMMAND test_factorial )
