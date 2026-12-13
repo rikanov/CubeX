@@ -137,6 +137,20 @@ Use C++20 and target-based CMake. Verify both the application build and the stan
 
 Keep automated tests outside `app/main.cpp` and register them with CTest. Prefer clear contracts, simple representations and measurable performance improvements over speculative optimization.
 
+### Naming conventions
+
+Names should reflect the mathematical meaning, purpose and responsibility of the entities they represent.
+
+- Use PascalCase for class and type names.
+- Use camelCase for functions, member functions and local variables.
+- Prefix non-static data member names with `m_`.
+- Preserve established abbreviations consistently, such as `SpinID`, `PermID` and `PatchID`.
+- Use lowercase names for library header files.
+- Name test source files using the `test_` prefix followed by the corresponding header's basename, preserving its spelling.
+- Prefer descriptive names over unnecessary abbreviations, while allowing conventional mathematical symbols in clearly defined mathematical contexts.
+
+Naming consistency should improve readability and discoverability rather than impose unnecessary restrictions on mathematical notation.
+
 ## Documentation
 
 Write documentation and commit messages in English. Explain mathematical concepts, invariants, design rationale and cross-module relationships in Markdown. Keep header comments concise and focused on non-obvious contracts. Prefer readable implementations over comments explaining individual implementation steps.
