@@ -17,3 +17,8 @@ add_test( NAME SpinLookUp COMMAND test_spin_lookup )
 add_executable( test_spin test_spin.cpp )
 target_link_libraries( test_spin PRIVATE cubex_algebra )
 add_test( NAME Spin COMMAND test_spin )
+
+#Patch
+add_executable( test_patch test_patch.cpp )
+target_link_libraries( test_patch PRIVATE cubex_algebra )
+add_test( NAME Patch COMMAND test_patch )
