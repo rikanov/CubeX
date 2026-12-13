@@ -176,6 +176,22 @@ Mathematical notation, implementation and verification should use the same compo
 
 Detailed mathematical definitions, derivations and proofs belong in the dedicated mathematical documentation.
 
+### Code clarity and safety
+
+Code should prioritize clarity, correctness and maintainability over syntactic brevity.
+
+- Prefer explicit and easily understandable expressions over unnecessarily compact constructions.
+- Separate side effects from value computations when combining them would obscure the intent of the code.
+- Decompose complex logical expressions into descriptively named `const bool` variables when this improves readability.
+- Prefer `const` for local variables that are not intended to change.
+- Use `constexpr` where compile-time evaluation is meaningful and supported.
+- Use `[[nodiscard]]` when discarding a return value is likely to indicate a programming error.
+- Declare functions `noexcept` only when their non-throwing behavior can be guaranteed.
+- Prefer a single return point when it improves readability, reasoning or debugging, without treating it as an absolute requirement.
+- Make function preconditions explicit and use assertions where appropriate to detect violations of internal programming contracts.
+
+These principles should support human understanding rather than enforce mechanical coding patterns. Exceptions are acceptable when they provide a clear improvement in readability or correctness.
+
 ## Documentation
 
 Write documentation and commit messages in English. Explain mathematical concepts, invariants, design rationale and cross-module relationships in Markdown. Keep header comments concise and focused on non-obvious contracts. Prefer readable implementations over comments explaining individual implementation steps.
