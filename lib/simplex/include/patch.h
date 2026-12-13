@@ -5,6 +5,7 @@
 #include "base.h"
 #include "bit64set.h"
 #include "factorial.h"
+#include "binom.h"
 
 #include <array>
 #include <span>
@@ -124,6 +125,20 @@ public:
     }
 
     return Patch( newSet, static_cast<PermID>( encodePermutation( p ) ) );
+  }
+
+  // Returns a dense, zero-based index for the current element count.
+  [[nodiscard]] constexpr PatchID id() const noexcept
+  {
+    BitSet<SpinSet> remaining( spinSet() );
+    PatchID combinationID = 0;
+
+    for ( uint8_t i = 1, id; remaining >> id; ++i )
+    {
+      combinationID += binom( id, i );
+    }
+
+    return combinationID * factorial( count() ) + permID();
   }
 
   constexpr bool operator==( const Patch& ) const noexcept = default;
