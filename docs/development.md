@@ -192,6 +192,23 @@ Code should prioritize clarity, correctness and maintainability over syntactic b
 
 These principles should support human understanding rather than enforce mechanical coding patterns. Exceptions are acceptable when they provide a clear improvement in readability or correctness.
 
+### Test evaluation and diagnostics
+
+Tests should provide meaningful diagnostic information in addition to determining whether an implementation satisfies its requirements.
+
+- Evaluate independent checks even if a previous check has failed.
+- Avoid unintended short-circuit evaluation when combining independent test results.
+- Execute dependent checks only when their required preconditions have been verified.
+- Report individual failures with sufficient context to identify and reproduce the problem.
+- Include relevant input values, expected results and actual results in diagnostic messages.
+- Keep test evaluation, diagnostic reporting and result aggregation logically distinct.
+- Ensure that runtime verification remains active in both Debug and Release configurations.
+- Return a non-zero exit status if any required verification fails.
+
+Compile-time verification using `static_assert` should complement runtime testing where appropriate.
+
+The objective is to maximize useful diagnostic information without compromising the safety or correctness of the test execution itself.
+
 ## Documentation
 
 Write documentation and commit messages in English. Explain mathematical concepts, invariants, design rationale and cross-module relationships in Markdown. Keep header comments concise and focused on non-obvious contracts. Prefer readable implementations over comments explaining individual implementation steps.
