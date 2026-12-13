@@ -151,6 +151,31 @@ Names should reflect the mathematical meaning, purpose and responsibility of the
 
 Naming consistency should improve readability and discoverability rather than impose unnecessary restrictions on mathematical notation.
 
+### Mathematical notation and operator semantics
+
+Mathematical notation and its corresponding implementation should follow consistent conventions throughout the project.
+
+The multiplication operator (`*`), when representing function composition, follows the mathematical convention that the right-hand operand is applied first:
+
+- `f * g` denotes the composition of `f` and `g`.
+- `(f * g)(x) = f(g(x))`.
+- `f * S` denotes the image of the set `S` under the mapping `f`.
+
+This convention applies consistently to rotations, permutations and other mathematical transformations throughout CubeX.
+
+Operator overloading should reflect the underlying mathematical semantics rather than merely provide syntactic convenience.
+
+Mathematical value types should follow these principles:
+
+- Prefer non-mutating operations that return new values.
+- Preserve the mathematical properties of the represented operations.
+- Introduce mutating alternatives only when justified by a concrete requirement.
+- Document operator semantics whenever their interpretation is not immediately evident.
+
+Mathematical notation, implementation and verification should use the same composition convention. Any conversion between different external conventions must be explicit.
+
+Detailed mathematical definitions, derivations and proofs belong in the dedicated mathematical documentation.
+
 ## Documentation
 
 Write documentation and commit messages in English. Explain mathematical concepts, invariants, design rationale and cross-module relationships in Markdown. Keep header comments concise and focused on non-obvious contracts. Prefer readable implementations over comments explaining individual implementation steps.
