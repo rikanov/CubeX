@@ -209,6 +209,27 @@ Compile-time verification using `static_assert` should complement runtime testin
 
 The objective is to maximize useful diagnostic information without compromising the safety or correctness of the test execution itself.
 
+### Verification strategy and test coverage
+
+Verification should establish confidence in the correctness of an implementation through systematic, reproducible and mathematically justified testing.
+
+- Derive test cases from documented requirements, mathematical properties and public interface contracts.
+- Prefer independent reference implementations that use different algorithms or mathematical formulations from the production implementation.
+- Avoid relying exclusively on round-trip tests, as complementary implementation errors may remain undetected.
+- Use exhaustive verification when the size of the input or state space makes it computationally practical.
+- Use targeted test cases and reproducible sampling when exhaustive verification is impractical.
+- Include boundary cases, identity elements, empty states and other mathematically significant special cases.
+- Verify mathematical invariants and algebraic properties wherever applicable.
+- Distinguish component tests from integration tests. Verify both individual components and their interactions.
+- Preserve existing verification tests when refactoring or optimizing an implementation.
+- Keep verification independent of the production implementation wherever reasonably possible.
+
+The scope and computational cost of verification should be proportional to the complexity, risks and responsibilities of the component under test.
+
+Test coverage metrics are useful indicators, but high coverage alone does not establish correctness.
+
+Mathematical proofs and computational verification complement each other: proofs establish the correctness of the mathematical model, while tests provide evidence that the implementation conforms to that model.
+
 ## Documentation
 
 Write documentation and commit messages in English. Explain mathematical concepts, invariants, design rationale and cross-module relationships in Markdown. Keep header comments concise and focused on non-obvious contracts. Prefer readable implementations over comments explaining individual implementation steps.
