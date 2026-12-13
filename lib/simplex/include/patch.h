@@ -107,9 +107,8 @@ public:
     std::array<int, Capacity> sigma{};
     BitSet<SpinSet> remaining( source );
 
-    for ( int i = 0; i < count(); ++i )
+    for ( uint8_t i = 0, id; remaining >> id; ++i )
     {
-      const int id = remaining.pop();
       const int newID = affected.contains( id ) ? transform( id ) : id;
       sigma[i] = target.rank( newID );
     }
