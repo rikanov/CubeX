@@ -52,8 +52,8 @@ int main()
 
       if ( actual != expected )
       {
-        std::cerr << "binom(" << n << ", " << k << "): "
-                  << "expected " << expected << ", got " << actual << '\n';
+        std::cerr << "binom(" << n << ", " << k << "): ";
+        std::cerr << "expected " << expected << ", got " << actual << '\n';
 
         passed = false;
       }
