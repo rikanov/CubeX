@@ -21,3 +21,7 @@ add_test( NAME COrbit COMMAND test_corbit )
 add_executable( test_layermap test_LayerMap.cpp )
 target_link_libraries( test_layermap PRIVATE cubex_spatial )
 add_test( NAME LayerMap COMMAND test_layermap )
+
+add_executable( test_patch_rotation test_patch_rotation.cpp )
+target_link_libraries( test_patch_rotation PRIVATE cubex_spatial )
+add_test( NAME PatchRotation COMMAND test_patch_rotation )
