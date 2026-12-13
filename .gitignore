@@ -40,5 +40,20 @@ gmon.out
 *.swp
 *.bak
 
-# Thesis document (until publication is decided)
+# Thesis document
+
+# LaTeX generated files
+/docs/mathematics/**/*.aux
+/docs/mathematics/**/*.log
+/docs/mathematics/**/*.out
+/docs/mathematics/**/*.toc
+/docs/mathematics/**/*.synctex.gz
+/docs/mathematics/**/*.fls
+/docs/mathematics/**/*.fdb_latexmk
+/docs/mathematics/**/*.pdf
+
+# TeXstudio local files
+/docs/mathematics/**/*.tex~
+/docs/mathematics/**/*.bak
+/docs/mathematics/**/*.txsprofile
 
