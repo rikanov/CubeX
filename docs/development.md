@@ -168,6 +168,11 @@ Class specifications should describe the responsibilities, semantics, contracts,
 Detailed mathematical derivations and proofs should be maintained in the mathematical documentation and referenced from the corresponding class specifications.
 Implementation-specific supporting classes, such as lookup tables, may be documented within the specification of the class they support when a separate specification would provide little additional value.
 
+Every class subject to dedicated unit testing must have a corresponding specification, including reusable utility classes and template classes belonging to the core library.
+This requirement also applies to independently tested functions and other reusable components, even when they are not represented by classes.
+The specification defines the expected behavior and provides the basis for verification. Tests must verify documented requirements rather than merely reproduce or confirm the behavior of the current implementation.
+Closely related supporting components may share a specification, provided that their individual responsibilities, contracts, and verification objectives are clearly documented.
+
 ### Naming conventions
 
 Names should reflect the mathematical meaning, purpose and responsibility of the entities they represent.
