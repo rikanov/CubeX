@@ -1,0 +1,867 @@
+% !TeX root = ../main.tex
+
+\section{Patch Representation and State Indexing}
+\label{sec:patch-indexing}
+
+\subsection{Mathematical Representation}
+
+Let $G_{24}=\{0,1,\ldots,23\}$ denote
+the set of identifiers of the 24 spatial
+orientations of a cube.
+
+\begin{definition}[Patch]
+	\label{def:patch}
+	A Patch of cardinality $k$ is an ordered pair
+	\[
+	p=(S,\pi),
+	\]
+	where
+	\[
+	S\in\mathcal{S}_{24,k},
+	\qquad
+	\pi\in\mathfrak{S}_k.
+	\]
+
+	Let
+	\[
+	S=\{s_0,s_1,\ldots,s_{k-1}\},
+	\qquad
+	s_0<s_1<\cdots<s_{k-1}.
+	\]
+
+	The ordered sequence represented by
+	the Patch is
+	\[
+	(s_{\pi(0)},s_{\pi(1)},\ldots,
+	s_{\pi(k-1)}).
+	\]
+
+	For $k=0$, both the set and the
+	represented sequence are empty.
+\end{definition}
+
+\begin{definition}[Patch state space]
+	\label{def:patch-state-space}
+	For $0\leq k\leq 24$, the algebraic
+	state space of Patches of cardinality
+	$k$ is defined as
+	\[
+	\mathcal{P}_k
+	=
+	\mathcal{S}_{24,k}
+	\times
+	\mathfrak{S}_k.
+	\]
+\end{definition}
+
+The set component determines which
+orientation identifiers are present,
+whereas the permutation component
+determines their ordering.
+
+This representation is independent
+of the spatial orbit to which a Patch
+may subsequently be associated.
+
+The algebraic state space does not
+impose orbit-specific geometric
+constraints or acceptance criteria.
+
+The current CubeX implementation
+restricts the supported Patch
+cardinality to
+\[
+0\leq k\leq 5.
+\]
+\subsection{Uniqueness of Representation}
+
+\begin{definition}[Distinct orientation sequences]
+	\label{def:distinct-orientation-sequences}
+	Let
+	\[
+	\mathcal{D}_k =
+	\left\{
+	(a_0,\ldots,a_{k-1})\in G_{24}^{k}
+	\;\middle|\;
+	a_i\neq a_j \text{ whenever } i\neq j
+	\right\}.
+	\]
+
+	For $k=0$, let $\mathcal{D}_0=\{()\}$.
+\end{definition}
+
+\begin{theorem}[Bijectivity of Patch representation]
+	\label{thm:patch-representation-bijection}
+	The mapping
+	\[
+	R_k:\mathcal{P}_k\longrightarrow\mathcal{D}_k
+	\]
+	defined by
+	\[
+	R_k(S,\pi)
+	=
+	(s_{\pi(0)},\ldots,s_{\pi(k-1)})
+	\]
+	is a bijection.
+\end{theorem}
+
+\begin{proof}
+	For $k=0$, both spaces contain exactly
+	one element, and the statement holds.
+
+	Let $k\geq 1$.
+
+	Consider an arbitrary sequence
+	\[
+	a=(a_0,\ldots,a_{k-1})
+	\in\mathcal{D}_k.
+	\]
+
+	Define
+	\[
+	S=\{a_0,\ldots,a_{k-1}\}.
+	\]
+
+	Since the sequence contains pairwise
+	distinct elements, $|S|=k$.
+
+	Write the elements of $S$ in increasing
+	order:
+	\[
+	s_0<s_1<\cdots<s_{k-1}.
+	\]
+
+	For each $i$, there exists a unique
+	index $\pi(i)$ such that
+	\[
+	a_i=s_{\pi(i)}.
+	\]
+
+	Since the elements of $a$ are pairwise
+	distinct, the mapping $\pi$ is injective.
+
+	As $\pi$ maps $G_k$ to itself, it is
+	also bijective.
+
+	Consequently, $\pi\in\mathfrak{S}_k$
+	and
+	\[
+	R_k(S,\pi)=a.
+	\]
+
+	Both the set $S$ and the permutation
+	$\pi$ are uniquely determined by $a$.
+
+	Thus, every sequence in $\mathcal{D}_k$
+	has exactly one corresponding Patch
+	representation, proving bijectivity.
+\end{proof}
+
+\subsection{Cardinality of the Patch State Space}
+
+\begin{theorem}[Cardinality of the Patch state space]
+	\label{thm:patch-cardinality}
+	For every integer $k$ satisfying
+	$0\leq k\leq 24$, the cardinality of
+	the Patch state space is
+	\begin{equation}
+		M_k
+		=
+		|\mathcal{P}_k|
+		=
+		\binom{24}{k}k!
+		=
+		\frac{24!}{(24-k)!}.
+		\label{eq:patch-cardinality}
+	\end{equation}
+\end{theorem}
+
+\begin{proof}
+	By Definition~\ref{def:patch-state-space},
+	the Patch state space is the Cartesian product
+	\[
+	\mathcal{P}_k
+	=
+	\mathcal{S}_{24,k}
+	\times
+	\mathfrak{S}_k.
+	\]
+
+	Since both component spaces are finite,
+	\[
+	|\mathcal{P}_k|
+	=
+	|\mathcal{S}_{24,k}|
+	\cdot
+	|\mathfrak{S}_k|.
+	\]
+
+	The number of subsets of cardinality $k$
+	is $\binom{24}{k}$, and the number of
+	permutations of $k$ elements is $k!$.
+
+	Consequently,
+	\begin{align*}
+		|\mathcal{P}_k|
+		&= \binom{24}{k}k!\\
+		&= \frac{24!}{k!(24-k)!}k!\\
+		&= \frac{24!}{(24-k)!}.
+	\end{align*}
+
+	For $k=0$, this formula gives $M_0=1$,
+	corresponding to the unique empty Patch.
+\end{proof}
+
+\subsubsection{Alternative Counting Argument}
+
+By Theorem~\ref{thm:patch-representation-bijection},
+we have
+\[
+|\mathcal{P}_k|=|\mathcal{D}_k|.
+\]
+
+For $k\geq 1$, there are 24 possible
+choices for the first element of a
+distinct orientation sequence.
+
+After selecting the first element,
+23 choices remain for the second
+element, and so on.
+
+By the multiplication principle,
+\begin{align*}
+	|\mathcal{D}_k|
+	&= 24\cdot23\cdots(24-k+1)\\
+	&= \prod_{i=0}^{k-1}(24-i)\\
+	&= \frac{24!}{(24-k)!}.
+\end{align*}
+
+For $k=0$, the empty product equals one.
+
+This provides an independent counting
+argument for Equation~\eqref{eq:patch-cardinality}.
+
+\begin{corollary}[Recursive state space cardinality]
+	\label{cor:patch-cardinality-recursion}
+	The Patch state space cardinalities satisfy
+	\[
+	M_0=1
+	\]
+	and
+	\begin{equation}
+		M_{k+1}=(24-k)M_k,
+		\qquad 0\leq k<24.
+		\label{eq:patch-cardinality-recursion}
+	\end{equation}
+\end{corollary}
+
+\begin{proof}
+	By Theorem~\ref{thm:patch-cardinality},
+	\begin{align*}
+		M_{k+1}
+		&= \frac{24!}{(23-k)!}\\
+		&= (24-k)\frac{24!}{(24-k)!}\\
+		&= (24-k)M_k.
+	\end{align*}
+\end{proof}
+
+\subsubsection{Supported State Space Sizes}
+
+The current CubeX implementation supports
+Patch cardinalities from zero to five.
+
+Table~\ref{tab:patch-cardinalities}
+lists the corresponding state space sizes.
+
+\begin{table}[htbp]
+	\centering
+	\begin{tabular}{r|r|r|r}
+		$k$ & $\binom{24}{k}$ & $k!$ & $M_k$ \\
+		\hline
+		0 & 1      & 1   & 1 \\
+		1 & 24     & 1   & 24 \\
+		2 & 276    & 2   & 552 \\
+		3 & 2\,024 & 6   & 12\,144 \\
+		4 & 10\,626 & 24 & 255\,024 \\
+		5 & 42\,504 & 120 & 5\,100\,480 \\
+	\end{tabular}
+	\caption{Cardinalities of the supported
+		Patch state spaces.}
+	\label{tab:patch-cardinalities}
+\end{table}
+
+The total number of algebraic Patch states
+across all supported cardinalities is
+\[
+\sum_{k=0}^{5}M_k=5\,368\,225.
+\]
+
+These cardinalities describe the complete
+algebraic state spaces, independently of
+any orbit-specific geometric constraints.
+
+\subsection{Dense Patch State Indexing}
+
+\begin{definition}[Patch state index]
+	\label{def:patch-state-index}
+	For a Patch $(S,\pi)\in\mathcal{P}_k$,
+	define its state index by
+	\begin{equation}
+		I_k(S,\pi)
+		=
+		C_{24,k}(S)\cdot k!+P_k(\pi).
+		\label{eq:patch-state-index}
+	\end{equation}
+
+	The corresponding indexing function is
+	\[
+	I_k:\mathcal{P}_k
+	\longrightarrow \{0,\ldots,M_k-1\}.
+	\]
+\end{definition}
+
+The combination rank determines a block
+of $k!$ consecutive indices, while the
+permutation rank determines the position
+within that block.
+
+\begin{theorem}[Bijectivity of Patch state indexing]
+	\label{thm:patch-index-bijection}
+	For every integer $k$ satisfying
+	$0\leq k\leq 24$, the mapping
+	\[
+	I_k:\mathcal{P}_k
+	\longrightarrow \{0,\ldots,M_k-1\}
+	\]
+	is a bijection.
+\end{theorem}
+
+\begin{proof}
+	By Theorem~\ref{thm:combinatorial-bijection},
+	the combination rank satisfies
+	\[
+	0\leq C_{24,k}(S)<\binom{24}{k}.
+	\]
+
+	By Theorem~\ref{thm:permutation-bijection},
+	the permutation rank satisfies
+	\[
+	0\leq P_k(\pi)<k!.
+	\]
+
+	Consequently,
+	\begin{align*}
+		0\leq I_k(S,\pi)
+		&\leq
+		\left(\binom{24}{k}-1\right)k!
+		+(k!-1)\\
+		&=\binom{24}{k}k!-1\\
+		&=M_k-1.
+	\end{align*}
+
+	Thus, the indexing function is well-defined.
+
+	Now consider an arbitrary integer
+	$r$ satisfying
+	\[
+	0\leq r<M_k.
+	\]
+
+	By the division algorithm, there exist
+	unique integers $q$ and $t$ such that
+	\[
+	r=qk!+t,
+	\qquad 0\leq t<k!.
+	\]
+
+	Since $r<M_k=\binom{24}{k}k!$,
+	we also have
+	\[
+	0\leq q<\binom{24}{k}.
+	\]
+
+	By the bijectivity of combination ranking,
+	there exists a unique set
+	$S\in\mathcal{S}_{24,k}$ such that
+	\[
+	C_{24,k}(S)=q.
+	\]
+
+	Similarly, by the bijectivity of permutation
+	ranking, there exists a unique permutation
+	$\pi\in\mathfrak{S}_k$ such that
+	\[
+	P_k(\pi)=t.
+	\]
+
+	Therefore,
+	\[
+	I_k(S,\pi)=qk!+t=r.
+	\]
+
+	Since both components are uniquely
+	determined, every valid index corresponds
+	to exactly one Patch.
+
+	Hence, $I_k$ is a bijection.
+\end{proof}
+
+\begin{corollary}[Inverse Patch state indexing]
+	\label{cor:patch-index-inverse}
+	For every integer $r$ satisfying
+	$0\leq r<M_k$, the inverse Patch
+	indexing function is
+	\begin{equation}
+		I_k^{-1}(r)
+		=
+		\left(
+		U_{24,k}\left(
+		\left\lfloor\frac{r}{k!}\right\rfloor
+		\right),
+		P_k^{-1}(r\bmod k!)
+		\right).
+		\label{eq:patch-index-inverse}
+	\end{equation}
+\end{corollary}
+
+\begin{proof}
+	The result follows directly from the
+	constructive proof of
+	Theorem~\ref{thm:patch-index-bijection},
+	using the inverse combination and
+	permutation ranking functions.
+\end{proof}
+
+\subsubsection{Illustrative Example}
+
+Consider the ordered orientation sequence
+\[
+a=(5,0,3).
+\]
+
+Its corresponding Patch representation is
+\[
+S=\{0,3,5\},
+\qquad
+\pi=(2,0,1).
+\]
+
+The combination rank is
+\begin{align*}
+	C_{24,3}(S)
+	&= \binom{0}{1}
+	+\binom{3}{2}
+	+\binom{5}{3}\\
+	&= 0+3+10\\
+	&= 13.
+\end{align*}
+
+The Lehmer code of the permutation is
+\[
+L_3(\pi)=(2,0,0).
+\]
+
+Consequently, its permutation rank is
+\[
+P_3(\pi)=2\cdot2!+0\cdot1!+0\cdot0!=4.
+\]
+
+The complete Patch index is therefore
+\begin{align*}
+	I_3(S,\pi)
+	&=13\cdot3!+4\\
+	&=82.
+\end{align*}
+
+Conversely, given the cardinality $k=3$
+and the index $r=82$, we obtain
+\[
+q=\left\lfloor\frac{82}{6}\right\rfloor=13,
+\qquad
+t=82\bmod6=4.
+\]
+
+Applying the inverse ranking functions yields
+\[
+U_{24,3}(13)=\{0,3,5\},
+\]
+and
+\[
+P_3^{-1}(4)=(2,0,1).
+\]
+
+Thus, the original Patch and its represented
+orientation sequence are uniquely reconstructed.
+
+\subsection{Special Cases}
+
+\begin{proposition}[Empty Patch]
+	\label{prop:empty-patch-index}
+	The unique empty Patch has state index zero.
+\end{proposition}
+
+\begin{proof}
+	For $k=0$, both the combination rank
+	and the permutation rank are zero.
+
+	Since $0!=1$, we obtain
+	\[
+	I_0(\emptyset,())=0\cdot1+0=0.
+	\]
+\end{proof}
+
+\begin{proposition}[Single-element Patch]
+	\label{prop:singleton-patch-index}
+	For a Patch containing a single orientation
+	identifier $s\in G_{24}$, the state index
+	is equal to that identifier:
+	\[
+	I_1(\{s\},\mathrm{id}_1)=s.
+	\]
+\end{proposition}
+
+\begin{proof}
+	The combination rank is
+	\[
+	C_{24,1}(\{s\})=\binom{s}{1}=s.
+	\]
+
+	There is exactly one permutation of a
+	single element, whose rank is zero.
+
+	Since $1!=1$, we obtain
+	\[
+	I_1(\{s\},\mathrm{id}_1)=s\cdot1+0=s.
+	\]
+\end{proof}
+
+These cases follow directly from the
+general indexing formula and require
+no separate mathematical construction.
+
+\subsection{Integer Representation and Range Analysis}
+
+\subsubsection{Packed Representation}
+
+The set component of a Patch can be
+represented by a 24-bit mask, with
+one bit assigned to each orientation
+identifier.
+
+For the supported cardinalities
+$0\leq k\leq5$, the permutation rank
+satisfies
+\[
+0\leq P_k(\pi)\leq5!-1=119.
+\]
+
+Since
+\[
+2^6<5!\leq2^7,
+\]
+seven bits are sufficient to represent
+every supported permutation rank.
+
+Consequently, a packed representation
+consisting of a 24-bit set component
+and an 8-bit permutation component
+fits within a single unsigned 32-bit
+integer.
+
+The eighth bit of the permutation
+component is not required by the
+current cardinality limit.
+
+\subsubsection{Dense Index Range}
+
+By Theorem~\ref{thm:patch-index-bijection},
+the maximum state index for a Patch
+of cardinality $k$ is $M_k-1$.
+
+By Corollary~\ref{cor:patch-cardinality-recursion},
+the state space cardinalities increase
+strictly throughout the supported domain.
+
+The largest supported state space
+therefore corresponds to $k=5$:
+\[
+M_5=5\,100\,480.
+\]
+
+Since
+\[
+2^{22}<M_5<2^{23},
+\]
+23 bits are sufficient and necessary
+to represent every index in this
+state space.
+
+In particular,
+\[
+0\leq I_k(S,\pi)
+\leq5\,100\,479<2^{32}.
+\]
+
+Thus, an unsigned 32-bit integer is
+sufficient to represent every supported
+Patch state index.
+
+\subsubsection{Intermediate Arithmetic Bounds}
+
+For every supported Patch cardinality,
+the combination rank satisfies
+\[
+0\leq C_{24,k}(S)
+\leq\binom{24}{k}-1.
+\]
+
+Consequently,
+\[
+0\leq C_{24,k}(S)\cdot k!
+\leq M_k-k!.
+\]
+
+Adding the permutation rank gives
+\begin{align*}
+	C_{24,k}(S)\cdot k!+P_k(\pi)
+	&\leq M_k-k!+(k!-1)\\
+	&=M_k-1.
+\end{align*}
+
+Both the intermediate product and
+the final sum are therefore bounded
+by the maximum supported state index.
+
+Hence, the indexing formula can be
+evaluated using unsigned 32-bit
+arithmetic without overflow within
+the supported domain.
+
+\begin{remark}[Cardinality-dependent indexing]
+	The state index is unique within a
+	state space of fixed cardinality.
+
+	Indices belonging to different Patch
+	cardinalities may coincide.
+
+	Consequently, the cardinality $k$
+	must be known when interpreting or
+	inverting a Patch state index.
+
+	The pair $(k,I_k(S,\pi))$ uniquely
+	identifies a Patch across all
+	supported cardinalities.
+\end{remark}
+
+\subsection{Verification Strategy}
+
+\subsubsection{Independent State Enumeration}
+
+The verification strategy is based on
+exhaustive enumeration of the supported
+algebraic Patch state spaces.
+
+For each cardinality $k$, every subset
+of $G_{24}$ containing exactly $k$
+elements is generated recursively.
+
+For each subset, all permutations of
+its elements are enumerated in
+lexicographic order using
+\texttt{std::next\_permutation}.
+
+This enumeration is independent of
+the production combination and
+permutation ranking algorithms.
+
+The expected number of states for
+each cardinality is specified
+independently of the production
+binomial and factorial functions.
+
+By Theorem~\ref{thm:patch-cardinality},
+the expected number of enumerated
+states is
+\[
+M_k=\frac{24!}{(24-k)!}.
+\]
+
+\subsubsection{Representation Verification}
+
+For every enumerated orientation sequence,
+two Patch objects are constructed:
+
+\begin{enumerate}
+	\item A Patch constructed from the
+	ordered orientation sequence.
+
+	\item A Patch constructed directly
+	from the orientation mask and
+	the independently determined
+	lexicographic permutation rank.
+\end{enumerate}
+
+The resulting objects must be equal.
+
+The set component, permutation rank,
+cardinality and empty-state property
+are also verified against their
+expected values.
+
+Furthermore, decoding the directly
+constructed Patch must reproduce
+the original orientation sequence.
+
+These checks verify the correspondence
+between the mathematical representation
+and its concrete implementation.
+
+The independent construction is
+particularly important because a
+round-trip test alone may fail to
+detect mutually consistent errors
+in encoding and decoding.
+
+\subsubsection{Exhaustive Index Verification}
+
+For each supported cardinality $k$,
+a visitation bitset of size $M_k$
+is initialized with all bits cleared.
+
+For every successfully verified Patch
+representation, its state index
+$r=I_k(S,\pi)$ is evaluated.
+
+The following properties are checked:
+
+\begin{enumerate}
+	\item \textbf{Range validity.}
+
+	Every computed index must satisfy
+	\[
+	0\leq r<M_k.
+	\]
+
+	\item \textbf{Uniqueness.}
+
+	The bit corresponding to $r$
+	must not have been set previously.
+
+	\item \textbf{Complete coverage.}
+
+	After exhaustive enumeration,
+	every bit in the visitation
+	bitset must be set.
+
+	\item \textbf{State count.}
+
+	The number of enumerated states
+	must equal the independently
+	specified value $M_k$.
+\end{enumerate}
+
+Range validity is checked before
+accessing the visitation bitset.
+
+Uniqueness verifies the injectivity
+of the implemented indexing function,
+while complete coverage verifies
+its surjectivity over the supported
+finite state space.
+
+Together, these checks verify the
+bijectivity of the implemented
+indexing function over the
+enumerated domain.
+
+These checks establish bijectivity
+but do not, by themselves, establish
+pointwise agreement with the
+mathematical indexing formula.
+
+A different bijective indexing
+function could also satisfy
+the same range, uniqueness
+and coverage requirements.
+
+\subsubsection{Verification Memory Requirements}
+
+The visitation bitset requires only
+one logical bit per possible state index.
+
+For the largest supported cardinality,
+the logical storage requirement is
+\[
+M_5=5\,100\,480\text{ bits}.
+\]
+
+This corresponds to
+\[
+\frac{M_5}{8}
+=637\,560\text{ bytes},
+\]
+or approximately $622.62$ KiB.
+
+The actual storage size may include
+implementation-dependent padding.
+
+This approach avoids storing every
+enumerated Patch object or its
+computed state index individually.
+
+Consequently, exhaustive verification
+remains practical despite the rapid
+growth of the state space.
+
+\subsubsection{Mathematical Proof and Computational Verification}
+
+The mathematical proofs presented
+in this section establish the
+correctness of the abstract Patch
+representation and indexing functions.
+
+Computational verification serves
+a complementary purpose: it checks
+whether the concrete implementation
+satisfies the established mathematical
+properties.
+
+Exhaustive runtime verification covers
+all supported Patch cardinalities,
+including the empty Patch.
+
+The total number of enumerated states is
+\[
+\sum_{k=0}^{5}M_k=5\,368\,225.
+\]
+
+Selected representation properties,
+special cases and the storage size
+of the Patch object are additionally
+verified at compile time using
+\texttt{static\_assert}.
+
+Runtime verification uses explicit
+checks rather than relying exclusively
+on assertions, allowing verification
+to remain active in both Debug and
+Release configurations.
+
+The verification procedure reports
+detected failures and returns a
+nonzero exit status if any check fails.
+
+Exhaustive verification of the
+supported finite domain provides
+strong evidence of implementation
+correctness.
+
+However, it does not replace the
+mathematical proofs, nor does it
+establish correctness outside the
+supported domain.
+
+Mathematical reasoning and computational
+verification therefore constitute
+complementary components of the
+overall correctness strategy.

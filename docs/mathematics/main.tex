@@ -1,0 +1,58 @@
+\documentclass[11pt,a4paper]{article}
+
+% Typography and page layout
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+
+% Mathematical notation
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+
+% Mathematical environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Hyperlinks and cross-references
+\usepackage{hyperref}
+
+% Document metadata
+\title{
+	\textbf{CubeX}\\[0.5em]
+	\large Mathematical Foundations of a\\
+	Generalized Rubik's Cube Explorer
+}
+
+\author{Robert Ikanov}
+\date{\today}
+
+\begin{document}
+
+	\maketitle
+
+	\tableofcontents
+
+	\section{Introduction}
+
+	This document presents the mathematical foundations
+	of CubeX, an open-source framework for the algebraic
+	modeling and mathematical exploration of generalized
+	Rubik's cubes.
+
+	\input{sections/binomial}
+	\input{sections/combinatorial_ranking}
+	\input{sections/permutation_ranking}
+	\input{sections/patch_indexing}
+	\input{sections/patch_rotation}
+
+\end{document}

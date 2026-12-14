@@ -1,0 +1,2099 @@
+% !TeX root = ../main.tex
+
+\section{Patch Rotation}
+\label{sec:patch-rotation}
+
+\subsection{The Rotation Group of the Cube}
+
+Let $\mathcal{R}$ denote the group of
+orientation-preserving rotational
+symmetries of a cube.
+
+The group contains exactly 24 elements.
+
+Its operation is the composition of
+rotations, with the convention that
+the right-hand operand is applied first:
+\[
+(rs)(x)=r(s(x)).
+\]
+
+The identity rotation is denoted by $e$,
+and the inverse of a rotation
+$r\in\mathcal{R}$ is denoted by $r^{-1}$.
+
+\begin{definition}[Orientation identifiers]
+	\label{def:orientation-identifiers}
+	Let
+	\[
+	\iota:\mathcal{R}\longrightarrow G_{24}
+	\]
+	be a fixed bijection assigning a unique
+	integer identifier to each element
+	of the rotation group.
+\end{definition}
+
+The identifiers provide a finite
+representation of the rotation group.
+
+Their numerical ordering is used
+for representation and indexing
+purposes, but does not define the
+group operation.
+
+
+\subsection{Rotation of Orientation Identifiers}
+
+\begin{definition}[Orientation transformation]
+	\label{def:orientation-transformation}
+	For every rotation $r\in\mathcal{R}$,
+	define the transformation
+	\[
+	T_r:G_{24}\longrightarrow G_{24}
+	\]
+	by
+	\begin{equation}
+		T_r(s)=\iota\bigl(r\,\iota^{-1}(s)\bigr).
+		\label{eq:orientation-transformation}
+	\end{equation}
+\end{definition}
+
+\begin{lemma}[Bijectivity of orientation transformations]
+	\label{lem:orientation-transformation-bijection}
+	For every $r\in\mathcal{R}$, the
+	transformation $T_r$ is a bijection,
+	and its inverse is
+	\[
+	T_r^{-1}=T_{r^{-1}}.
+	\]
+\end{lemma}
+
+\begin{proof}
+	For every $s\in G_{24}$,
+	\begin{align*}
+		T_{r^{-1}}(T_r(s))
+		&=\iota\bigl(
+		r^{-1}r\,\iota^{-1}(s)
+		\bigr)\\
+		&=\iota\bigl(e\,\iota^{-1}(s)\bigr)\\
+		&=s.
+	\end{align*}
+
+	Similarly,
+	\[
+	T_r(T_{r^{-1}}(s))=s.
+	\]
+
+	Thus, $T_{r^{-1}}$ is both a left
+	and a right inverse of $T_r$.
+
+	Consequently, $T_r$ is a bijection.
+\end{proof}
+
+\begin{lemma}[Composition of orientation transformations]
+	\label{lem:orientation-transformation-composition}
+	For every $r,t\in\mathcal{R}$,
+	\[
+	T_{rt}=T_r\circ T_t.
+	\]
+
+	Furthermore,
+	\[
+	T_e=\mathrm{id}_{G_{24}}.
+	\]
+\end{lemma}
+
+\begin{proof}
+	For every $s\in G_{24}$,
+	\begin{align*}
+		(T_r\circ T_t)(s)
+		&=T_r(T_t(s))\\
+		&=\iota\bigl(r(t\,\iota^{-1}(s))\bigr)\\
+		&=\iota\bigl((rt)\,\iota^{-1}(s)\bigr)\\
+		&=T_{rt}(s).
+	\end{align*}
+
+	The third equality follows from
+	the associativity of the group operation.
+
+	For the identity rotation,
+	\[
+	T_e(s)
+	=\iota\bigl(e\,\iota^{-1}(s)\bigr)
+	=s.
+	\]
+
+	Hence, both statements hold.
+\end{proof}
+
+These properties establish a left
+group action of $\mathcal{R}$ on
+the orientation identifier set $G_{24}$.
+
+\subsection{Rotation of Orientation Sets}
+
+\begin{definition}[Image of an orientation set]
+	\label{def:orientation-set-image}
+	For a rotation $r\in\mathcal{R}$
+	and a subset $S\subseteq G_{24}$,
+	define
+	\[
+	T_r(S)=\{T_r(s):s\in S\}.
+	\]
+
+	Thus, the orientation transformation
+	is extended from individual identifiers
+	to sets of identifiers.
+\end{definition}
+
+\begin{lemma}[Preservation of set cardinality]
+	\label{lem:rotation-cardinality}
+	For every $r\in\mathcal{R}$ and
+	$S\subseteq G_{24}$,
+	\[
+	|T_r(S)|=|S|.
+	\]
+\end{lemma}
+
+\begin{proof}
+	By Lemma~\ref{lem:orientation-transformation-bijection},
+	$T_r$ is a bijection on $G_{24}$.
+
+	Its restriction to $S$ is therefore
+	a bijection from $S$ to $T_r(S)$.
+
+	Consequently, the two sets have
+	equal cardinality.
+\end{proof}
+
+\begin{lemma}[Preservation of set operations]
+	\label{lem:rotation-set-operations}
+	For every $r\in\mathcal{R}$ and
+	$A,B\subseteq G_{24}$,
+	\begin{align*}
+		T_r(A\cup B)
+		&=T_r(A)\cup T_r(B),\\
+		T_r(A\cap B)
+		&=T_r(A)\cap T_r(B),\\
+		T_r(A\setminus B)
+		&=T_r(A)\setminus T_r(B).
+	\end{align*}
+\end{lemma}
+
+\begin{proof}
+	The union identity follows directly
+	from the definition of a set image.
+
+	Since $T_r$ is injective, two elements
+	have the same image if and only if
+	they are equal.
+
+	Therefore, an element belongs to both
+	$T_r(A)$ and $T_r(B)$ if and only if
+	its preimage belongs to both $A$ and $B$.
+
+	Similarly, an element belongs to
+	$T_r(A)$ but not to $T_r(B)$ if and
+	only if its preimage belongs to
+	$A$ but not to $B$.
+
+	This establishes the intersection
+	and set difference identities.
+\end{proof}
+
+\begin{corollary}[Preservation of disjointness]
+	\label{cor:rotation-disjointness}
+	If $A\cap B=\emptyset$, then
+	\[
+	T_r(A)\cap T_r(B)=\emptyset.
+	\]
+\end{corollary}
+
+\begin{proof}
+	By Lemma~\ref{lem:rotation-set-operations},
+	\[
+	T_r(A)\cap T_r(B)
+	=T_r(A\cap B)
+	=T_r(\emptyset)
+	=\emptyset.
+	\]
+\end{proof}
+
+\subsection{Partial Rotation}
+
+\begin{definition}[Affected and unaffected subsets]
+	\label{def:rotation-subsets}
+	Let $S\subseteq G_{24}$ be an
+	orientation set, and let
+	$L\subseteq G_{24}$ be a selection set.
+
+	Define the affected subset by
+	\[
+	A=S\cap L,
+	\]
+	and the unaffected subset by
+	\[
+	B=S\setminus L.
+	\]
+
+	These subsets form a partition of $S$:
+	\[
+	A\cup B=S,
+	\qquad
+	A\cap B=\emptyset.
+	\]
+\end{definition}
+
+\begin{definition}[Partial orientation transformation]
+	\label{def:partial-orientation-transformation}
+	For a rotation $r\in\mathcal{R}$
+	and a selection set $L\subseteq G_{24}$,
+	define
+	\[
+	T_{r,L}:G_{24}\longrightarrow G_{24}
+	\]
+	by
+	\begin{equation}
+		T_{r,L}(s)=
+		\begin{cases}
+			T_r(s), & s\in L,\\
+			s,      & s\notin L.
+		\end{cases}
+		\label{eq:partial-orientation-transformation}
+	\end{equation}
+
+	The image of an orientation set $S$
+	under this transformation is
+	\begin{equation}
+		T_{r,L}(S)
+		=
+		T_r(S\cap L)\cup(S\setminus L).
+		\label{eq:partial-set-rotation}
+	\end{equation}
+\end{definition}
+
+Unlike the unrestricted orientation
+transformation $T_r$, the partial
+transformation $T_{r,L}$ is not
+necessarily injective.
+
+\begin{theorem}[Cardinality preservation under partial rotation]
+	\label{thm:partial-rotation-cardinality}
+	Let $S,L\subseteq G_{24}$ and
+	$r\in\mathcal{R}$.
+
+	Let
+	\[
+	A=S\cap L,
+	\qquad
+	B=S\setminus L,
+	\]
+	and define
+	\[
+	S'=T_{r,L}(S)=T_r(A)\cup B.
+	\]
+
+	Then
+	\begin{equation}
+		|S'|=|S|
+		\quad\Longleftrightarrow\quad
+		T_r(A)\cap B=\emptyset.
+		\label{eq:partial-rotation-validity}
+	\end{equation}
+\end{theorem}
+
+\begin{proof}
+	By the inclusion-exclusion principle,
+	\begin{align*}
+		|S'|
+		&=|T_r(A)\cup B|\\
+		&=|T_r(A)|+|B|-|T_r(A)\cap B|.
+	\end{align*}
+
+	By Lemma~\ref{lem:rotation-cardinality},
+	\[
+	|T_r(A)|=|A|.
+	\]
+
+	Since $A$ and $B$ form a partition of $S$,
+	\[
+	|A|+|B|=|S|.
+	\]
+
+	Consequently,
+	\[
+	|S'|=|S|-|T_r(A)\cap B|.
+	\]
+
+	Therefore, $|S'|=|S|$ if and only if
+	\[
+	|T_r(A)\cap B|=0,
+	\]
+	which is equivalent to
+	\[
+	T_r(A)\cap B=\emptyset.
+	\]
+\end{proof}
+
+\subsection{Invariant Selection Sets}
+
+\begin{definition}[Invariant selection set]
+	\label{def:invariant-selection-set}
+	A selection set $L\subseteq G_{24}$
+	is invariant under a rotation
+	$r\in\mathcal{R}$ if
+	\begin{equation}
+		T_r(L)=L.
+		\label{eq:selection-set-invariance}
+	\end{equation}
+\end{definition}
+
+\begin{theorem}[Universal validity of partial rotation]
+	\label{thm:universal-partial-rotation}
+	Let $L\subseteq G_{24}$ and
+	$r\in\mathcal{R}$.
+
+	The following statements are equivalent:
+
+	\begin{enumerate}
+		\item $T_r(L)=L$.
+
+		\item The partial transformation
+		$T_{r,L}$ is a bijection on $G_{24}$.
+
+		\item For every subset $S\subseteq G_{24}$,
+		\[
+		|T_{r,L}(S)|=|S|.
+		\]
+	\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+	We prove the implications
+	$(1)\Rightarrow(2)\Rightarrow(3)
+	\Rightarrow(1)$.
+
+	\medskip
+	\noindent
+	$(1)\Rightarrow(2)$.
+
+	Assume that $T_r(L)=L$.
+
+	Since $T_r$ is a bijection on $G_{24}$,
+	its restriction to $L$ is a bijection
+	from $L$ to itself.
+
+	On the complement $G_{24}\setminus L$,
+	the partial transformation acts as
+	the identity.
+
+	Since these two sets form a partition
+	of $G_{24}$, the partial transformation
+	is a bijection on $G_{24}$.
+
+	\medskip
+	\noindent
+	$(2)\Rightarrow(3)$.
+
+	If $T_{r,L}$ is a bijection, its
+	restriction to any subset $S$ is
+	a bijection from $S$ to $T_{r,L}(S)$.
+
+	Consequently,
+	\[
+	|T_{r,L}(S)|=|S|.
+	\]
+
+	\medskip
+	\noindent
+	$(3)\Rightarrow(1)$.
+
+	Assume that cardinality is preserved
+	for every subset of $G_{24}$.
+
+	Suppose, for contradiction, that
+	$T_r(L)\neq L$.
+
+	Since $T_r$ preserves cardinality,
+	\[
+	|T_r(L)|=|L|.
+	\]
+
+	Therefore, there exists an element
+	$x\in L$ such that
+	\[
+	y=T_r(x)\notin L.
+	\]
+
+	Consider the two-element set
+	\[
+	S=\{x,y\}.
+	\]
+
+	By the definition of partial rotation,
+	\[
+	T_{r,L}(x)=y,
+	\qquad
+	T_{r,L}(y)=y.
+	\]
+
+	Hence,
+	\[
+	T_{r,L}(S)=\{y\},
+	\]
+	and therefore
+	\[
+	|T_{r,L}(S)|=1\neq2=|S|.
+	\]
+
+	This contradicts statement (3).
+
+	Consequently, $T_r(L)=L$, completing
+	the proof.
+\end{proof}
+
+\subsubsection{Local and Global Validity}
+
+The invariance of the selection set
+is necessary and sufficient for
+cardinality preservation over all
+orientation subsets.
+
+However, invariance is not necessary
+for the validity of a partial rotation
+on a particular orientation set.
+
+For a fixed set $S$, the necessary
+and sufficient condition remains
+\[
+T_r(S\cap L)\cap(S\setminus L)
+=\emptyset,
+\]
+as established by
+Theorem~\ref{thm:partial-rotation-cardinality}.
+
+\begin{remark}[Validity without invariance]
+	Let $r\neq e$ and choose an orientation
+	identifier $x\in G_{24}$.
+
+	Define
+	\[
+	L=\{x\},
+	\qquad
+	S=\{x\}.
+	\]
+
+	Since left multiplication by a
+	non-identity group element has
+	no fixed points,
+	\[
+	T_r(x)\neq x.
+	\]
+
+	Consequently,
+	\[
+	T_r(L)\neq L.
+	\]
+
+	Nevertheless,
+	\[
+	T_{r,L}(S)=\{T_r(x)\},
+	\]
+	and therefore
+	\[
+	|T_{r,L}(S)|=|S|=1.
+	\]
+
+	Thus, a partial rotation may be
+	valid for a particular orientation
+	set even when the selection set
+	is not invariant.
+\end{remark}
+
+\subsubsection{Structure of Invariant Selection Sets}
+
+\begin{proposition}[Characterization of invariant sets]
+	\label{prop:invariant-set-characterization}
+	A selection set $L\subseteq G_{24}$
+	is invariant under $T_r$ if and only if
+	it is a union of complete cycles
+	of the permutation $T_r$.
+\end{proposition}
+
+\begin{proof}
+	Assume that $T_r(L)=L$.
+
+	For every $x\in L$, repeated application
+	of $T_r$ produces elements that also
+	belong to $L$.
+
+	Since $T_r$ is a permutation of a
+	finite set, these elements form
+	the complete cycle containing $x$.
+
+	Consequently, $L$ is a union
+	of complete cycles.
+
+	Conversely, every complete cycle
+	is mapped to itself by $T_r$.
+
+	Therefore, any union of complete
+	cycles is also invariant under $T_r$.
+\end{proof}
+
+\begin{corollary}[Number of invariant selection sets]
+	\label{cor:invariant-set-count}
+	Let $r\in\mathcal{R}$ have group order $m$.
+
+	The number of selection sets invariant
+	under $T_r$ is
+	\[
+	2^{24/m}.
+	\]
+\end{corollary}
+
+\begin{proof}
+	For every $x\in G_{24}$ and every
+	positive integer $j$,
+	\[
+	T_r^j(x)
+	=\iota\bigl(r^j\iota^{-1}(x)\bigr).
+	\]
+
+	By cancellation in the rotation group,
+	\[
+	T_r^j(x)=x
+	\quad\Longleftrightarrow\quad
+	r^j=e.
+	\]
+
+	Hence, every cycle of $T_r$ has
+	length exactly $m$.
+
+	Since $G_{24}$ contains 24 elements,
+	the number of disjoint cycles is $24/m$.
+
+	By Proposition~\ref{prop:invariant-set-characterization},
+	every invariant selection set is
+	uniquely determined by choosing
+	which cycles it contains.
+
+	Each cycle can be included or excluded
+	independently.
+
+	Therefore, the number of invariant
+	selection sets is $2^{24/m}$.
+\end{proof}
+
+\subsection{Induced Permutation}
+
+\begin{definition}[Rank within an ordered set]
+	\label{def:element-rank}
+	Let $S\subseteq G_{24}$ be a finite
+	orientation set.
+
+	For every $s\in S$, define its rank
+	within $S$ by
+	\begin{equation}
+		\operatorname{rank}_S(s)
+		=
+		|\{x\in S:x<s\}|.
+		\label{eq:element-rank}
+	\end{equation}
+
+	If the elements of $S$ are listed
+	in increasing order as
+	\[
+	s_0<s_1<\cdots<s_{k-1},
+	\]
+	then
+	\[
+	\operatorname{rank}_S(s_i)=i.
+	\]
+\end{definition}
+
+\begin{definition}[Induced permutation]
+	\label{def:induced-permutation}
+	Let $S\subseteq G_{24}$ have
+	cardinality $k$, and let
+	\[
+	f:S\longrightarrow G_{24}
+	\]
+	be an injective transformation.
+
+	Define
+	\[
+	S'=f(S).
+	\]
+
+	Since $f$ is injective,
+	\[
+	|S'|=|S|=k.
+	\]
+
+	Let the elements of $S$ and $S'$
+	be listed in increasing order as
+	\[
+	s_0<s_1<\cdots<s_{k-1}
+	\]
+	and
+	\[
+	s'_0<s'_1<\cdots<s'_{k-1},
+	\]
+	respectively.
+
+	The induced mapping
+	\[
+	\sigma_{f,S}:G_k\longrightarrow G_k
+	\]
+	is defined by
+	\begin{equation}
+		\sigma_{f,S}(i)
+		=
+		\operatorname{rank}_{S'}(f(s_i)).
+		\label{eq:induced-permutation}
+	\end{equation}
+\end{definition}
+
+\begin{theorem}[Bijectivity of the induced mapping]
+	\label{thm:induced-permutation-bijection}
+	Under the assumptions of
+	Definition~\ref{def:induced-permutation},
+	the induced mapping $\sigma_{f,S}$
+	is a permutation of $G_k$.
+
+	In particular,
+	\[
+	\sigma_{f,S}\in\mathfrak{S}_k.
+	\]
+\end{theorem}
+
+\begin{proof}
+	Suppose that
+	\[
+	\sigma_{f,S}(i)=\sigma_{f,S}(j)
+	\]
+	for some $i,j\in G_k$.
+
+	By the definition of the induced mapping,
+	\[
+	\operatorname{rank}_{S'}(f(s_i))
+	=
+	\operatorname{rank}_{S'}(f(s_j)).
+	\]
+
+	Since distinct elements of $S'$
+	have distinct ranks, it follows that
+	\[
+	f(s_i)=f(s_j).
+	\]
+
+	By the injectivity of $f$,
+	\[
+	s_i=s_j.
+	\]
+
+	Since the elements of $S$ are distinct,
+	we obtain
+	\[
+	i=j.
+	\]
+
+	Thus, $\sigma_{f,S}$ is injective.
+
+	Its domain and codomain are finite
+	sets of equal cardinality.
+
+	Consequently, it is also surjective
+	and therefore bijective.
+
+	Hence, $\sigma_{f,S}$ is a permutation
+	of $G_k$.
+\end{proof}
+
+\begin{corollary}[Element correspondence]
+	\label{cor:induced-element-correspondence}
+	For every $i\in G_k$,
+	\begin{equation}
+		f(s_i)=s'_{\sigma_{f,S}(i)}.
+		\label{eq:induced-element-correspondence}
+	\end{equation}
+\end{corollary}
+
+\begin{proof}
+	By the definition of the induced
+	permutation,
+	\[
+	\sigma_{f,S}(i)
+	=
+	\operatorname{rank}_{S'}(f(s_i)).
+	\]
+
+	The element of $S'$ with this rank
+	is precisely $s'_{\sigma_{f,S}(i)}$.
+
+	Therefore,
+	\[
+	f(s_i)=s'_{\sigma_{f,S}(i)}.
+	\]
+\end{proof}
+
+\subsubsection{Illustrative Example}
+
+Consider the orientation set
+\[
+S=\{2,7,15\}
+\]
+and an injective transformation
+defined by
+\[
+f(2)=18,\qquad
+f(7)=3,\qquad
+f(15)=11.
+\]
+
+The resulting orientation set is
+\[
+S'=\{3,11,18\}.
+\]
+
+\begin{table}[htbp]
+	\centering
+	\begin{tabular}{c|c|c|c}
+		$i$ & $s_i$ & $f(s_i)$
+		& $\sigma_{f,S}(i)$\\
+		\hline
+		0 & 2  & 18 & 2\\
+		1 & 7  & 3  & 0\\
+		2 & 15 & 11 & 1
+	\end{tabular}
+	\caption{Construction of an induced permutation.}
+	\label{tab:induced-permutation-example}
+\end{table}
+
+The induced permutation is therefore
+\[
+\sigma_{f,S}=(2,0,1).
+\]
+
+The permutation describes how the
+transformation changes the ranks
+of the elements within their
+respective ordered sets.
+
+\subsection{Transformation of a Patch}
+
+\begin{definition}[Patch transformation]
+	\label{def:patch-transformation}
+	Let
+	\[
+	p=(S,\pi)\in\mathcal{P}_k
+	\]
+	be a Patch, and let
+	\[
+	f:S\longrightarrow G_{24}
+	\]
+	be an injective transformation.
+
+	Define the transformed Patch by
+	\begin{equation}
+		\Phi_f(p)
+		=
+		\bigl(f(S),\sigma_{f,S}\circ\pi\bigr),
+		\label{eq:patch-transformation}
+	\end{equation}
+	where $\sigma_{f,S}$ is the induced
+	permutation introduced in
+	Definition~\ref{def:induced-permutation}.
+\end{definition}
+
+If a transformation is defined
+on a superset of $S$, the notation
+$\Phi_f(p)$ refers to the Patch
+transformation induced by the
+restriction of $f$ to $S$,
+provided that this restriction
+is injective.
+
+\begin{proposition}[Well-definedness of Patch transformation]
+	\label{prop:patch-transformation-well-defined}
+	Under the assumptions of
+	Definition~\ref{def:patch-transformation},
+	\[
+	\Phi_f(p)\in\mathcal{P}_k.
+	\]
+\end{proposition}
+
+\begin{proof}
+	Since $f$ is injective on $S$,
+	\[
+	|f(S)|=|S|=k.
+	\]
+
+	Consequently,
+	\[
+	f(S)\in\mathcal{S}_{24,k}.
+	\]
+
+	By Theorem~\ref{thm:induced-permutation-bijection},
+	\[
+	\sigma_{f,S}\in\mathfrak{S}_k.
+	\]
+
+	Since $\pi\in\mathfrak{S}_k$ and
+	permutations are closed under
+	composition,
+	\[
+	\sigma_{f,S}\circ\pi
+	\in\mathfrak{S}_k.
+	\]
+
+	Therefore,
+	\[
+	\Phi_f(p)
+	\in
+	\mathcal{S}_{24,k}\times\mathfrak{S}_k
+	=
+	\mathcal{P}_k.
+	\]
+\end{proof}
+
+\begin{theorem}[Correctness of Patch transformation]
+	\label{thm:patch-transformation-correctness}
+	Let $p=(S,\pi)\in\mathcal{P}_k$,
+	and let
+	\[
+	f:S\longrightarrow G_{24}
+	\]
+	be an injective transformation.
+
+	If
+	\[
+	R_k(p)=(a_0,a_1,\ldots,a_{k-1}),
+	\]
+	then
+	\begin{equation}
+		R_k(\Phi_f(p))
+		=
+		(f(a_0),f(a_1),\ldots,f(a_{k-1})).
+		\label{eq:patch-transformation-correctness}
+	\end{equation}
+
+	Thus, transforming the Patch
+	representation is equivalent to
+	applying the transformation to
+	each element of its represented
+	orientation sequence.
+\end{theorem}
+
+\begin{proof}
+	Let the elements of $S$ and
+	$S'=f(S)$ be listed in increasing
+	order as
+	\[
+	s_0<s_1<\cdots<s_{k-1}
+	\]
+	and
+	\[
+	s'_0<s'_1<\cdots<s'_{k-1},
+	\]
+	respectively.
+
+	By the definition of the Patch
+	representation, for every $j\in G_k$,
+	\[
+	a_j=s_{\pi(j)}.
+	\]
+
+	Let
+	\[
+	\pi'=\sigma_{f,S}\circ\pi.
+	\]
+
+	The orientation identifier at
+	position $j$ in the transformed
+	Patch is
+	\begin{align*}
+		s'_{\pi'(j)}
+		&=s'_{(\sigma_{f,S}\circ\pi)(j)}\\
+		&=s'_{\sigma_{f,S}(\pi(j))}\\
+		&=f(s_{\pi(j)})\\
+		&=f(a_j).
+	\end{align*}
+
+	The third equality follows from
+	Corollary~\ref{cor:induced-element-correspondence}.
+
+	Since this equality holds for
+	every $j\in G_k$, the represented
+	orientation sequences are identical.
+
+	Consequently,
+	\[
+	R_k(\Phi_f(p))
+	=
+	(f(a_0),f(a_1),\ldots,f(a_{k-1})).
+	\]
+\end{proof}
+
+\subsubsection{Application to Partial Rotation}
+
+\begin{corollary}[Correctness of partial Patch rotation]
+	\label{cor:partial-patch-rotation-correctness}
+	Let $p=(S,\pi)\in\mathcal{P}_k$,
+	$r\in\mathcal{R}$ and
+	$L\subseteq G_{24}$.
+
+	Assume that
+	\[
+	T_r(S\cap L)\cap(S\setminus L)
+	=\emptyset.
+	\]
+
+	Then the partially rotated Patch is
+	given by
+	\begin{equation}
+		\Phi_{T_{r,L}}(p)
+		=
+		\left(
+		T_r(S\cap L)\cup(S\setminus L),
+		\sigma_{T_{r,L},S}\circ\pi
+		\right).
+		\label{eq:partial-patch-rotation}
+	\end{equation}
+
+	This Patch represents the original
+	orientation sequence with exactly
+	the selected orientation identifiers
+	rotated by $r$.
+\end{corollary}
+
+\begin{proof}
+	By Theorem~\ref{thm:partial-rotation-cardinality},
+	the stated condition guarantees
+	that
+	\[
+	|T_{r,L}(S)|=|S|.
+	\]
+
+	Since $S$ is finite, the restriction
+	of $T_{r,L}$ to $S$ is injective.
+
+	Therefore,
+	Theorem~\ref{thm:patch-transformation-correctness}
+	applies.
+
+	The set component follows from
+	Equation~\ref{eq:partial-set-rotation},
+	and the permutation component follows
+	from Equation~\ref{eq:patch-transformation}.
+
+	Hence, the resulting Patch represents
+	the required partially rotated
+	orientation sequence.
+\end{proof}
+
+\subsubsection{Illustrative Example}
+
+Consider the transformation introduced
+in Table~\ref{tab:induced-permutation-example}.
+
+Let the original Patch be
+\[
+p=(S,\pi),
+\]
+where
+\[
+S=\{2,7,15\},
+\qquad
+\pi=(1,0,2).
+\]
+
+The represented orientation sequence is
+\[
+R_3(p)=(7,2,15).
+\]
+
+The transformed set and the induced
+permutation are
+\[
+S'=\{3,11,18\},
+\qquad
+\sigma_{f,S}=(2,0,1).
+\]
+
+The new permutation is
+\begin{align*}
+	\pi'
+	&=\sigma_{f,S}\circ\pi\\
+	&=(0,2,1).
+\end{align*}
+
+Consequently,
+\[
+R_3(\Phi_f(p))=(3,18,11).
+\]
+
+Applying $f$ directly to the original
+orientation sequence gives
+\[
+(f(7),f(2),f(15))=(3,18,11).
+\]
+
+The two approaches therefore produce
+identical results, as established by
+Theorem~\ref{thm:patch-transformation-correctness}.
+
+\subsection{Algebraic Properties of Patch Transformations}
+
+\begin{proposition}[Identity transformation]
+	\label{prop:patch-transformation-identity}
+	Let $p=(S,\pi)\in\mathcal{P}_k$
+	and let $\mathrm{id}_S$ denote the
+	identity mapping on $S$.
+
+	Then
+	\[
+	\Phi_{\mathrm{id}_S}(p)=p.
+	\]
+\end{proposition}
+
+\begin{proof}
+	The identity mapping preserves
+	the orientation set:
+	\[
+	\mathrm{id}_S(S)=S.
+	\]
+
+	For every $i\in G_k$,
+	\begin{align*}
+		\sigma_{\mathrm{id}_S,S}(i)
+		&=\operatorname{rank}_S(s_i)\\
+		&=i.
+	\end{align*}
+
+	Consequently,
+	\[
+	\sigma_{\mathrm{id}_S,S}
+	=\mathrm{id}_k.
+	\]
+
+	By the definition of Patch transformation,
+	\begin{align*}
+		\Phi_{\mathrm{id}_S}(p)
+		&=(S,\mathrm{id}_k\circ\pi)\\
+		&=(S,\pi)\\
+		&=p.
+	\end{align*}
+\end{proof}
+
+\begin{theorem}[Composition of induced permutations]
+	\label{thm:induced-permutation-composition}
+	Let $S\subseteq G_{24}$ have
+	cardinality $k$, and let
+	\[
+	f:S\longrightarrow G_{24}
+	\]
+	and
+	\[
+	g:f(S)\longrightarrow G_{24}
+	\]
+	be injective transformations.
+
+	Then
+	\begin{equation}
+		\sigma_{g\circ f,S}
+		=
+		\sigma_{g,f(S)}\circ\sigma_{f,S}.
+		\label{eq:induced-permutation-composition}
+	\end{equation}
+\end{theorem}
+
+\begin{proof}
+	Let
+	\[
+	S'=f(S),
+	\qquad
+	S''=g(S').
+	\]
+
+	Denote the increasingly ordered
+	elements of these sets by
+	$s_i$, $s'_i$ and $s''_i$,
+	respectively.
+
+	By Corollary~\ref{cor:induced-element-correspondence},
+	for every $i\in G_k$,
+	\[
+	f(s_i)=s'_{\sigma_{f,S}(i)}.
+	\]
+
+	Applying $g$ to both sides gives
+	\begin{align*}
+		(g\circ f)(s_i)
+		&=g(s'_{\sigma_{f,S}(i)})\\
+		&=s''_{\sigma_{g,S'}(\sigma_{f,S}(i))}.
+	\end{align*}
+
+	On the other hand, the induced
+	permutation of the composite
+	transformation satisfies
+	\[
+	(g\circ f)(s_i)
+	=s''_{\sigma_{g\circ f,S}(i)}.
+	\]
+
+	Since distinct elements of $S''$
+	have distinct ranks,
+	\[
+	\sigma_{g\circ f,S}(i)
+	=
+	\sigma_{g,S'}(\sigma_{f,S}(i)).
+	\]
+
+	This equality holds for every
+	$i\in G_k$.
+
+	Consequently,
+	\[
+	\sigma_{g\circ f,S}
+	=
+	\sigma_{g,S'}\circ\sigma_{f,S}.
+	\]
+
+	Substituting $S'=f(S)$ completes
+	the proof.
+\end{proof}
+
+\begin{theorem}[Composition of Patch transformations]
+	\label{thm:patch-transformation-composition}
+	Let $p=(S,\pi)\in\mathcal{P}_k$,
+	and let $f$ and $g$ be injective
+	transformations as specified in
+	Theorem~\ref{thm:induced-permutation-composition}.
+
+	Then
+	\begin{equation}
+		\Phi_g(\Phi_f(p))
+		=
+		\Phi_{g\circ f}(p).
+		\label{eq:patch-transformation-composition}
+	\end{equation}
+\end{theorem}
+
+\begin{proof}
+	Let $S'=f(S)$.
+
+	By the definition of Patch transformation,
+	\[
+	\Phi_f(p)
+	=
+	(S',\sigma_{f,S}\circ\pi).
+	\]
+
+	Applying the second transformation yields
+	\begin{align*}
+		\Phi_g(\Phi_f(p))
+		&=
+		\bigl(
+		g(S'),
+		\sigma_{g,S'}\circ
+		(\sigma_{f,S}\circ\pi)
+		\bigr)\\
+		&=
+		\bigl(
+		g(S'),
+		(\sigma_{g,S'}\circ\sigma_{f,S})
+		\circ\pi
+		\bigr)\\
+		&=
+		\bigl(
+		(g\circ f)(S),
+		\sigma_{g\circ f,S}\circ\pi
+		\bigr)\\
+		&=
+		\Phi_{g\circ f}(p).
+	\end{align*}
+
+	The second equality follows from
+	the associativity of permutation
+	composition.
+
+	The third equality follows from
+	Theorem~\ref{thm:induced-permutation-composition}.
+\end{proof}
+
+\begin{corollary}[Inverse Patch transformation]
+	\label{cor:patch-transformation-inverse}
+	Let $p=(S,\pi)\in\mathcal{P}_k$,
+	and let
+	\[
+	f:S\longrightarrow G_{24}
+	\]
+	be injective.
+
+	Let
+	\[
+	f^{-1}:f(S)\longrightarrow S
+	\]
+	denote the inverse of $f$ on its image.
+
+	Then
+	\[
+	\Phi_{f^{-1}}(\Phi_f(p))=p.
+	\]
+\end{corollary}
+
+\begin{proof}
+	By Theorem~\ref{thm:patch-transformation-composition},
+	\begin{align*}
+		\Phi_{f^{-1}}(\Phi_f(p))
+		&=\Phi_{f^{-1}\circ f}(p)\\
+		&=\Phi_{\mathrm{id}_S}(p)\\
+		&=p.
+	\end{align*}
+
+	The final equality follows from
+	Proposition~\ref{prop:patch-transformation-identity}.
+\end{proof}
+
+\begin{corollary}[Inverse induced permutation]
+	\label{cor:induced-permutation-inverse}
+	Under the assumptions of
+	Corollary~\ref{cor:patch-transformation-inverse},
+	\[
+	\sigma_{f^{-1},f(S)}
+	=
+	\sigma_{f,S}^{-1}.
+	\]
+\end{corollary}
+
+\begin{proof}
+	By Theorem~\ref{thm:induced-permutation-composition},
+	\begin{align*}
+		\sigma_{f^{-1},f(S)}\circ\sigma_{f,S}
+		&=\sigma_{f^{-1}\circ f,S}\\
+		&=\sigma_{\mathrm{id}_S,S}\\
+		&=\mathrm{id}_k.
+	\end{align*}
+
+	Since $\sigma_{f,S}$ is a permutation,
+	the stated identity follows.
+\end{proof}
+
+\subsection{Algebraic Properties of Partial Rotations}
+
+\begin{theorem}[Composition of partial rotations]
+	\label{thm:partial-rotation-composition}
+	Let $r,t\in\mathcal{R}$ and
+	$L\subseteq G_{24}$ satisfy
+	\[
+	T_r(L)=L,
+	\qquad
+	T_t(L)=L.
+	\]
+
+	Then
+	\begin{equation}
+		T_{r,L}\circ T_{t,L}=T_{rt,L}.
+		\label{eq:partial-rotation-composition}
+	\end{equation}
+
+	Furthermore, $L$ is invariant under
+	the composite rotation $rt$.
+\end{theorem}
+
+\begin{proof}
+	First, by
+	Lemma~\ref{lem:orientation-transformation-composition},
+	\[
+	T_{rt}(L)
+	=T_r(T_t(L))
+	=T_r(L)
+	=L.
+	\]
+
+	Thus, $L$ is invariant under $rt$.
+
+	Let $s\in G_{24}$.
+
+	If $s\in L$, then $T_t(s)\in L$
+	by the invariance of $L$.
+
+	Consequently,
+	\begin{align*}
+		T_{r,L}(T_{t,L}(s))
+		&=T_r(T_t(s))\\
+		&=T_{rt}(s)\\
+		&=T_{rt,L}(s).
+	\end{align*}
+
+	If $s\notin L$, both partial
+	transformations leave $s$ unchanged.
+
+	Therefore,
+	\[
+	T_{r,L}(T_{t,L}(s))
+	=s
+	=T_{rt,L}(s).
+	\]
+
+	Since the equality holds for every
+	$s\in G_{24}$, we conclude that
+	\[
+	T_{r,L}\circ T_{t,L}=T_{rt,L}.
+	\]
+\end{proof}
+
+\begin{theorem}[Inverse of a partial rotation]
+	\label{thm:partial-rotation-inverse}
+	Let $r\in\mathcal{R}$ and
+	$L\subseteq G_{24}$ satisfy
+	\[
+	T_r(L)=L.
+	\]
+
+	Then
+	\begin{equation}
+		(T_{r,L})^{-1}=T_{r^{-1},L}.
+		\label{eq:partial-rotation-inverse}
+	\end{equation}
+\end{theorem}
+
+\begin{proof}
+	Applying $T_{r^{-1}}$ to both sides
+	of the invariance condition gives
+	\[
+	T_{r^{-1}}(T_r(L))
+	=T_{r^{-1}}(L).
+	\]
+
+	Since $T_{r^{-1}}\circ T_r$
+	is the identity transformation,
+	\[
+	T_{r^{-1}}(L)=L.
+	\]
+
+	Thus, $L$ is also invariant
+	under the inverse rotation.
+
+	By Theorem~\ref{thm:partial-rotation-composition},
+	\begin{align*}
+		T_{r^{-1},L}\circ T_{r,L}
+		&=T_{r^{-1}r,L}\\
+		&=T_{e,L}\\
+		&=\mathrm{id}_{G_{24}}.
+	\end{align*}
+
+	Similarly,
+	\[
+	T_{r,L}\circ T_{r^{-1},L}
+	=\mathrm{id}_{G_{24}}.
+	\]
+
+	Therefore, $T_{r^{-1},L}$ is the
+	inverse of $T_{r,L}$.
+\end{proof}
+
+\begin{corollary}[Reversibility of partial Patch rotation]
+	\label{cor:partial-patch-rotation-inverse}
+	Under the assumptions of
+	Theorem~\ref{thm:partial-rotation-inverse},
+	for every $p\in\mathcal{P}_k$,
+	\[
+	\Phi_{T_{r^{-1},L}}
+	\bigl(\Phi_{T_{r,L}}(p)\bigr)
+	=p.
+	\]
+\end{corollary}
+
+\begin{proof}
+	The statement follows directly from
+	Corollary~\ref{cor:patch-transformation-inverse}
+	and
+	Theorem~\ref{thm:partial-rotation-inverse}.
+\end{proof}
+
+\begin{proposition}[Powers of a partial rotation]
+	\label{prop:partial-rotation-powers}
+	Let $r\in\mathcal{R}$ and
+	$L\subseteq G_{24}$ satisfy
+	\[
+	T_r(L)=L.
+	\]
+
+	Then for every nonnegative integer $j$,
+	\begin{equation}
+		(T_{r,L})^j=T_{r^j,L}.
+		\label{eq:partial-rotation-powers}
+	\end{equation}
+\end{proposition}
+
+\begin{proof}
+	Since $T_r(L)=L$, repeated application
+	of $T_r$ gives
+	\[
+	T_{r^j}(L)=L
+	\]
+	for every nonnegative integer $j$.
+
+	We prove the statement by induction
+	on $j$.
+
+	For $j=0$,
+	\[
+	(T_{r,L})^0
+	=\mathrm{id}_{G_{24}}
+	=T_{e,L}
+	=T_{r^0,L}.
+	\]
+
+	Assume that the statement holds
+	for some $j\geq0$.
+
+	By Theorem~\ref{thm:partial-rotation-composition},
+	\begin{align*}
+		(T_{r,L})^{j+1}
+		&=T_{r,L}\circ(T_{r,L})^j\\
+		&=T_{r,L}\circ T_{r^j,L}\\
+		&=T_{r^{j+1},L}.
+	\end{align*}
+
+	Thus, the statement holds for $j+1$.
+
+	The result follows by induction.
+\end{proof}
+
+\begin{theorem}[Periodicity of partial rotations]
+	\label{thm:partial-rotation-periodicity}
+	Let $r\in\mathcal{R}$ have order $m$,
+	and let $L\subseteq G_{24}$ be
+	invariant under $T_r$.
+
+	Then
+	\begin{equation}
+		(T_{r,L})^m=\mathrm{id}_{G_{24}}.
+		\label{eq:partial-rotation-periodicity}
+	\end{equation}
+\end{theorem}
+
+\begin{proof}
+	By Proposition~\ref{prop:partial-rotation-powers},
+	\[
+	(T_{r,L})^m=T_{r^m,L}.
+	\]
+
+	Since $r$ has order $m$,
+	\[
+	r^m=e.
+	\]
+
+	Consequently,
+	\[
+	(T_{r,L})^m
+	=T_{e,L}
+	=\mathrm{id}_{G_{24}}.
+	\]
+\end{proof}
+
+\begin{corollary}[Periodicity of partial Patch rotation]
+	\label{cor:partial-patch-rotation-periodicity}
+	Under the assumptions of
+	Theorem~\ref{thm:partial-rotation-periodicity},
+	for every $p\in\mathcal{P}_k$,
+	\begin{equation}
+		(\Phi_{T_{r,L}})^m(p)=p.
+		\label{eq:partial-patch-rotation-periodicity}
+	\end{equation}
+\end{corollary}
+
+\begin{proof}
+	Repeated application of
+	Theorem~\ref{thm:patch-transformation-composition}
+	gives
+	\[
+	(\Phi_{T_{r,L}})^m(p)
+	=\Phi_{(T_{r,L})^m}(p).
+	\]
+
+	By Theorem~\ref{thm:partial-rotation-periodicity},
+	\[
+	(T_{r,L})^m=\mathrm{id}_{G_{24}}.
+	\]
+
+	Therefore, by
+	Proposition~\ref{prop:patch-transformation-identity},
+	\[
+	(\Phi_{T_{r,L}})^m(p)=p.
+	\]
+\end{proof}
+
+\begin{theorem}[Minimal period of a Patch]
+	\label{thm:patch-minimal-period}
+	Let $r\in\mathcal{R}$ have order $m$,
+	and let $L\subseteq G_{24}$ be
+	invariant under $T_r$.
+
+	For a Patch $p=(S,\pi)\in\mathcal{P}_k$,
+	let $d$ denote the smallest positive
+	integer satisfying
+	\[
+	(\Phi_{T_{r,L}})^d(p)=p.
+	\]
+
+	Then
+	\begin{equation}
+		d=
+		\begin{cases}
+			1, & S\cap L=\emptyset,\\
+			m, & S\cap L\neq\emptyset.
+		\end{cases}
+		\label{eq:patch-minimal-period}
+	\end{equation}
+\end{theorem}
+
+\begin{proof}
+	If $S\cap L=\emptyset$, every
+	orientation identifier remains
+	unchanged under the partial rotation.
+
+	Consequently,
+	\[
+	\Phi_{T_{r,L}}(p)=p,
+	\]
+	and hence $d=1$.
+
+	Now assume that $S\cap L\neq\emptyset$.
+
+	Choose an orientation identifier
+	$s\in S\cap L$.
+
+	By Proposition~\ref{prop:partial-rotation-powers}
+	and Theorem~\ref{thm:patch-transformation-correctness},
+	the identifier at the corresponding
+	sequence position after $d$
+	applications is
+	\[
+	T_{r^d}(s).
+	\]
+
+	Since the resulting Patch equals
+	the original Patch, we must have
+	\[
+	T_{r^d}(s)=s.
+	\]
+
+	By the definition of the orientation
+	transformation,
+	\[
+	\iota(r^d\iota^{-1}(s))=s.
+	\]
+
+	Since $\iota$ is a bijection,
+	\[
+	r^d\iota^{-1}(s)=\iota^{-1}(s).
+	\]
+
+	Multiplying both sides on the right
+	by $(\iota^{-1}(s))^{-1}$ gives
+	\[
+	r^d=e.
+	\]
+
+	Since $r$ has order $m$,
+	we obtain $m\mid d$.
+
+	On the other hand,
+	Corollary~\ref{cor:partial-patch-rotation-periodicity}
+	establishes that $m$ is a period
+	of every Patch.
+
+	By the minimality of $d$,
+	we therefore have $d\leq m$.
+
+	Together, these results imply
+	\[
+	d=m.
+	\]
+
+	This completes the proof.
+\end{proof}
+
+\subsubsection{Special Cases}
+
+The general partial rotation
+construction includes several
+important special cases.
+
+\begin{itemize}
+	\item \textbf{Identity rotation.}
+	For every selection set $L$,
+	\[
+	T_{e,L}=\mathrm{id}_{G_{24}}.
+	\]
+
+	\item \textbf{Empty selection set.}
+	For every rotation $r$,
+	\[
+	T_{r,\emptyset}
+	=\mathrm{id}_{G_{24}}.
+	\]
+
+	\item \textbf{Complete selection set.}
+	For every rotation $r$,
+	\[
+	T_{r,G_{24}}=T_r.
+	\]
+
+	\item \textbf{Empty Patch.}
+	Every partial rotation
+	preserves the unique
+	empty Patch.
+
+	\item \textbf{Quarter-turn rotation.}
+	If $r$ has order four
+	and $L$ is invariant under $T_r$,
+	then
+	\[
+	(\Phi_{T_{r,L}})^4(p)=p.
+	\]
+
+	\item \textbf{Half-turn rotation.}
+	If $r$ has order two
+	and $L$ is invariant under $T_r$,
+	then
+	\[
+	(\Phi_{T_{r,L}})^2(p)=p.
+	\]
+\end{itemize}
+
+These properties follow directly
+from the definitions and the
+previously established algebraic
+results.
+
+They also provide useful invariants
+for computational verification.
+
+\subsection{Geometric Interpretation}
+
+\begin{definition}[Geometric position mapping]
+	\label{def:geometric-position-mapping}
+	Let $\mathcal{X}_N$ denote the set of
+	geometric positions of an $N\times N\times N$
+	cube, expressed in centered coordinates.
+
+	The rotation group $\mathcal{R}$
+	acts on $\mathcal{X}_N$.
+
+	For a fixed reference position
+	$c\in\mathcal{X}_N$, define
+	\[
+	q_c:G_{24}\longrightarrow\mathcal{X}_N
+	\]
+	by
+	\begin{equation}
+		q_c(s)=\iota^{-1}(s)(c).
+		\label{eq:geometric-position-mapping}
+	\end{equation}
+
+	The image $q_c(G_{24})$ is the
+	geometric orbit of $c$ under
+	the rotation group.
+\end{definition}
+
+The position mapping is not
+necessarily injective.
+
+Distinct orientation identifiers
+may correspond to the same
+geometric position.
+
+\begin{lemma}[Equivariance of the position mapping]
+	\label{lem:position-equivariance}
+	For every $r\in\mathcal{R}$ and
+	$s\in G_{24}$,
+	\begin{equation}
+		q_c(T_r(s))=r(q_c(s)).
+		\label{eq:position-equivariance}
+	\end{equation}
+\end{lemma}
+
+\begin{proof}
+	By the definitions of $q_c$ and $T_r$,
+	\begin{align*}
+		q_c(T_r(s))
+		&=\iota^{-1}(T_r(s))(c)\\
+		&=(r\,\iota^{-1}(s))(c)\\
+		&=r(\iota^{-1}(s)(c))\\
+		&=r(q_c(s)).
+	\end{align*}
+
+	This establishes the stated identity.
+\end{proof}
+
+\begin{definition}[Geometric selection set]
+	\label{def:geometric-selection-set}
+	Let $c\in\mathcal{X}_N$ be a
+	reference position, and let
+	$D\subseteq\mathcal{X}_N$ be a
+	set of selected geometric positions.
+
+	The corresponding orientation
+	selection set is defined by
+	\begin{equation}
+		L_c(D)
+		=
+		\{s\in G_{24}:q_c(s)\in D\}
+		=
+		q_c^{-1}(D).
+		\label{eq:geometric-selection-set}
+	\end{equation}
+\end{definition}
+
+\begin{theorem}[Invariance of geometric selection sets]
+	\label{thm:geometric-selection-invariance}
+	Let $r\in\mathcal{R}$ and
+	$D\subseteq\mathcal{X}_N$ satisfy
+	\[
+	r(D)=D.
+	\]
+
+	Then the corresponding orientation
+	selection set is invariant under
+	$T_r$:
+	\begin{equation}
+		T_r(L_c(D))=L_c(D).
+		\label{eq:geometric-selection-invariance}
+	\end{equation}
+\end{theorem}
+
+\begin{proof}
+	Let $s\in L_c(D)$.
+
+	By definition,
+	\[
+	q_c(s)\in D.
+	\]
+
+	Since $r(D)=D$,
+	\[
+	r(q_c(s))\in D.
+	\]
+
+	By Lemma~\ref{lem:position-equivariance},
+	\[
+	q_c(T_r(s))=r(q_c(s))\in D.
+	\]
+
+	Consequently,
+	\[
+	T_r(s)\in L_c(D).
+	\]
+
+	This proves that
+	\[
+	T_r(L_c(D))\subseteq L_c(D).
+	\]
+
+	Since $T_r$ is a bijection,
+	\[
+	|T_r(L_c(D))|=|L_c(D)|.
+	\]
+
+	The two sets are finite, so the
+	inclusion and equality of cardinalities
+	imply
+	\[
+	T_r(L_c(D))=L_c(D).
+	\]
+\end{proof}
+
+\subsubsection{Application to Layer Rotations}
+
+Let $a$ be a coordinate axis, and
+let $h_a(x)$ denote the coordinate
+of a geometric position $x$ along
+that axis.
+
+Let $H$ be a set of selected
+layer coordinates.
+
+The corresponding geometric
+selection is
+\[
+D_H=\{x\in\mathcal{X}_N:h_a(x)\in H\}.
+\]
+
+Every rotation $r\in\mathcal{R}$
+about axis $a$ preserves the
+coordinate along that axis:
+\[
+h_a(r(x))=h_a(x).
+\]
+
+Consequently,
+\[
+r(D_H)=D_H.
+\]
+
+By Theorem~\ref{thm:geometric-selection-invariance},
+\[
+T_r(L_c(D_H))=L_c(D_H).
+\]
+
+By Theorem~\ref{thm:universal-partial-rotation},
+the corresponding partial orientation
+transformation is therefore bijective
+on $G_{24}$.
+
+In particular, it preserves the
+cardinality of every orientation set,
+independently of its initial contents.
+
+\subsubsection{Relation to the LayerMap Construction}
+
+The geometric selection set
+$L_c(D_H)$ provides the mathematical
+basis for the orientation masks
+associated with geometric layers.
+
+The reference position determines
+the geometric orbit, while the
+selected layers determine which
+orientation identifiers belong
+to the selection set.
+
+The invariance of this selection
+set guarantees the algebraic
+validity of the corresponding
+partial Patch rotation.
+
+However, the mathematical definition
+of partial Patch rotation is more
+general and does not require the
+selection set to originate from
+a geometric layer construction.
+
+For a particular Patch, the
+collision-free condition established
+in Theorem~\ref{thm:partial-rotation-cardinality}
+remains sufficient.
+
+\subsection{Verification Strategy}
+
+\subsubsection{Independent Reference Transformation}
+
+The correctness of the implemented
+Patch rotation is verified against
+an element-wise reference
+transformation.
+
+The reference algorithm operates
+directly on an ordered sequence
+of orientation identifiers.
+
+For each identifier, membership
+in the selection set is determined.
+
+Selected identifiers are transformed
+using an independent reference
+implementation of orientation
+composition.
+
+Unselected identifiers remain
+unchanged.
+
+The reference algorithm does not
+use the induced permutation
+construction.
+
+Consequently, it provides an
+independent computational approach
+to the transformation established
+in
+Theorem~\ref{thm:patch-transformation-correctness}.
+
+\subsubsection{Test Domain and Coverage}
+
+The geometric verification covers
+every supported cube size,
+\[
+2\leq N\leq7.
+\]
+
+For each cube size, the verification
+includes every geometric orbit,
+all three positive coordinate axes,
+and every individual layer
+perpendicular to the selected axis.
+
+The corresponding orientation
+selection sets are obtained from
+the LayerMap construction.
+
+A quarter-turn rotation is used
+for each selected axis.
+
+Every supported Patch cardinality
+is included:
+\[
+0\leq k\leq5.
+\]
+
+The complete orientation selection
+set is additionally verified
+as a separate test case.
+
+\subsubsection{Systematic Test Case Selection}
+
+For a Patch of cardinality $k$
+and a selection set $L$, let
+$a$ denote the number of affected
+orientation identifiers.
+
+A feasible test case must satisfy
+\[
+0\leq a\leq k,
+\]
+together with
+\[
+a\leq|L|,
+\qquad
+k-a\leq24-|L|.
+\]
+
+For every feasible value of $a$,
+a representative sequence is
+constructed containing exactly
+$a$ affected and $k-a$ unaffected
+orientation identifiers.
+
+Both the constructed sequence
+and its reversed ordering
+are verified.
+
+This strategy ensures coverage
+of every feasible affected-element
+count, including completely
+affected and completely
+unaffected Patches.
+
+\subsubsection{Randomized Verification}
+
+Systematic test cases are
+supplemented by randomized
+orientation sequences.
+
+For each tested selection set
+and Patch cardinality, 16
+additional sequences are generated.
+
+The orientation identifiers are
+shuffled before selecting the
+required number of elements.
+
+This guarantees that the generated
+sequences contain distinct
+orientation identifiers.
+
+A pseudorandom number generator
+with a fixed initial seed is used
+to support reproducible verification
+within the same implementation
+environment.
+
+Randomized verification extends
+the coverage beyond the
+systematically constructed
+representative cases.
+
+\subsubsection{Verification of Algebraic Properties}
+
+Each generated Patch is subjected
+to four consecutive quarter-turn
+rotations.
+
+At every intermediate step,
+the following properties
+are verified:
+
+\begin{enumerate}
+	\item \textbf{Cardinality preservation.}
+
+	The number of represented
+	orientation identifiers
+	remains unchanged.
+
+	\item \textbf{Sequence equivalence.}
+
+	The decoded Patch sequence
+	agrees with the independently
+	transformed reference sequence.
+
+	\item \textbf{Representation equivalence.}
+
+	The transformed Patch equals
+	the Patch reconstructed from
+	the reference sequence.
+
+	\item \textbf{Composition consistency.}
+
+	Repeated quarter-turn rotations
+	produce the same result as
+	a single partial rotation
+	using the corresponding
+	rotation power.
+\end{enumerate}
+
+After four consecutive quarter-turn
+rotations, the resulting Patch
+must equal the original Patch.
+
+The identity rotation and the
+empty selection set are also
+verified.
+
+Furthermore, the original Patch
+must remain unchanged throughout
+the verification procedure.
+
+\subsubsection{Verification Scope and Limitations}
+
+Unlike the exhaustive verification
+of Patch representation and
+state indexing, rotation verification
+does not enumerate every possible
+combination of Patch state,
+selection set and rotation.
+
+Instead, it combines systematic
+coverage of geometric configurations
+and affected-element counts with
+reproducible randomized sampling.
+
+The verification checks the
+implemented transformation against
+an independent reference algorithm
+and several established algebraic
+properties.
+
+The geometric test cases use
+invariant selection sets.
+
+Consequently, they do not constitute
+exhaustive verification of arbitrary
+non-invariant selection sets that
+satisfy the local collision-free
+condition.
+
+The mathematical proofs establish
+the validity of the more general
+transformation, while computational
+verification provides evidence
+of implementation correctness
+within the tested domain.
+
+These complementary approaches
+form the basis of the correctness
+strategy for Patch rotation.

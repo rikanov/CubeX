@@ -1,0 +1,653 @@
+% !TeX root = ../main.tex
+
+\section{Permutation Ranking}
+\label{sec:permutation-ranking}
+
+\subsection{Permutations of Finite Sets}
+
+\begin{definition}[Permutation]
+	A permutation of the finite set
+	\[
+	G_k = \{0,1,\ldots,k-1\}
+	\]
+	is a bijective mapping
+	\[
+	\pi : G_k \longrightarrow G_k.
+	\]
+
+	A permutation can be represented by the
+	ordered sequence
+	\[
+	(\pi(0),\pi(1),\ldots,\pi(k-1)).
+	\]
+
+	The set of all permutations of $G_k$ is
+	denoted by $\mathfrak{S}_k$.
+\end{definition}
+
+\begin{proposition}[Number of permutations]
+	\label{prop:permutation-count}
+	The cardinality of $\mathfrak{S}_k$ is
+	\[
+	|\mathfrak{S}_k| = k!.
+	\]
+\end{proposition}
+
+\begin{proof}
+	For $k \geq 1$, there are $k$ possible choices
+	for the first element, $k-1$ choices for the
+	second element, and so on.
+
+	By the multiplication principle,
+	\[
+	|\mathfrak{S}_k|
+	= k(k-1)\cdots 1
+	= k!.
+	\]
+
+	For $k=0$, there is exactly one permutation
+	of the empty set, which agrees with $0!=1$.
+\end{proof}
+
+\subsection{Ranking Function}
+
+The objective is to construct a bijective
+mapping
+\[
+P_k :
+\mathfrak{S}_k
+\longrightarrow
+\{0,\ldots,k!-1\}.
+\]
+
+In addition to bijectivity, the ranking
+function is required to preserve the
+lexicographic ordering of permutations.
+
+In particular, the identity permutation
+\[
+\mathrm{id}_k = (0,1,\ldots,k-1)
+\]
+must have rank zero.
+
+For $k \geq 1$, the reverse permutation
+\[
+\rho_k = (k-1,k-2,\ldots,0)
+\]
+must have the largest possible rank,
+namely $k!-1$.
+
+For $k=0$, the unique empty permutation
+has rank zero.
+
+\subsection{Lehmer Code}
+
+\begin{definition}[Lehmer code]
+	\label{def:lehmer-code}
+	Let $\pi \in \mathfrak{S}_k$ be a permutation.
+
+	The Lehmer code of $\pi$ is the sequence
+	\[
+	L(\pi) = (\ell_0,\ell_1,\ldots,\ell_{k-1}),
+	\]
+	where
+	\begin{equation}
+		\ell_i =
+		\left|
+		\{j \in G_k : j>i,\ \pi(j)<\pi(i)\}
+		\right|.
+		\label{eq:lehmer-code}
+	\end{equation}
+
+	Each component counts the number of smaller
+	elements occurring after the current element
+	in the permutation.
+
+	Since there are exactly $k-i-1$ elements
+	following position $i$, we have
+	\[
+	0 \leq \ell_i \leq k-i-1.
+	\]
+
+	For $k=0$, the Lehmer code is the empty sequence.
+\end{definition}
+
+\begin{definition}[Lehmer code space]
+	\label{def:lehmer-code-space}
+	For $k \geq 1$, define
+	\[
+	\mathcal{L}_k =
+	\prod_{i=0}^{k-1}\{0,\ldots,k-i-1\}.
+	\]
+
+	For $k=0$, define $\mathcal{L}_0=\{()\}$,
+	the set containing the empty sequence.
+
+	The Lehmer encoding is therefore a mapping
+	\[
+	L_k : \mathfrak{S}_k
+	\longrightarrow \mathcal{L}_k.
+	\]
+\end{definition}
+
+\begin{lemma}[Rank among remaining elements]
+	\label{lem:lehmer-remaining-rank}
+	Let $\pi \in \mathfrak{S}_k$, and define
+	the set of remaining elements at position $i$ by
+	\[
+	A_i =
+	G_k \setminus \{\pi(j):0 \leq j < i\}.
+	\]
+
+	Then the Lehmer digit $\ell_i$ satisfies
+	\[
+	\ell_i =
+	|\{a \in A_i : a < \pi(i)\}|.
+	\]
+\end{lemma}
+
+\begin{proof}
+	Since $\pi$ is a bijection, every element of
+	$G_k$ occurs exactly once in the permutation.
+
+	After removing the first $i$ elements,
+	the remaining set is
+	\[
+	A_i =
+	\{\pi(i),\pi(i+1),\ldots,\pi(k-1)\}.
+	\]
+
+	The element $\pi(i)$ is not smaller than itself.
+	Therefore, the elements of $A_i$ smaller than
+	$\pi(i)$ are precisely those counted by
+	Equation~\eqref{eq:lehmer-code}.
+
+	Hence,
+	\[
+	\ell_i =
+	|\{a \in A_i : a < \pi(i)\}|.
+	\]
+\end{proof}
+
+\subsubsection{Illustrative Example}
+
+Consider the permutation
+\[
+\pi=(3,1,4,0,2).
+\]
+
+Its Lehmer code can be constructed by determining
+the rank of each element within the set of
+remaining elements.
+
+\begin{table}[htbp]
+	\centering
+	\begin{tabular}{c c c c}
+		\hline
+		$i$ & $A_i$ & $\pi(i)$ & $\ell_i$ \\
+		\hline
+		0 & $\{0,1,2,3,4\}$ & 3 & 3 \\
+		1 & $\{0,1,2,4\}$   & 1 & 1 \\
+		2 & $\{0,2,4\}$     & 4 & 2 \\
+		3 & $\{0,2\}$       & 0 & 0 \\
+		4 & $\{2\}$         & 2 & 0 \\
+		\hline
+	\end{tabular}
+	\caption{Construction of a Lehmer code.}
+	\label{tab:lehmer-example}
+\end{table}
+
+The resulting Lehmer code is
+\[
+L(\pi)=(3,1,2,0,0).
+\]
+
+\subsection{Bijectivity of Lehmer Encoding}
+
+\begin{theorem}[Bijectivity of Lehmer encoding]
+	\label{thm:lehmer-bijection}
+	For every non-negative integer $k$, the mapping
+	\[
+	L_k : \mathfrak{S}_k
+	\longrightarrow \mathcal{L}_k
+	\]
+	is a bijection.
+\end{theorem}
+
+\begin{proof}
+	For $k=0$, both the permutation space and
+	the Lehmer code space contain exactly one
+	element. The statement therefore holds.
+
+	Let $k \geq 1$, and consider an arbitrary
+	valid Lehmer code
+	\[
+	\ell = (\ell_0,\ell_1,\ldots,\ell_{k-1})
+	\in \mathcal{L}_k.
+	\]
+
+	We construct a permutation by starting with
+	the set
+	\[
+	A_0 = G_k.
+	\]
+
+	At each position $i$, select the element
+	of $A_i$ whose zero-based rank in increasing
+	order is $\ell_i$, and assign it to $\pi(i)$.
+
+	Remove the selected element:
+	\[
+	A_{i+1} = A_i \setminus \{\pi(i)\}.
+	\]
+
+	Since exactly one element is removed at
+	each step, we have
+	\[
+	|A_i| = k-i.
+	\]
+
+	By the definition of the Lehmer code space,
+	\[
+	0 \leq \ell_i \leq k-i-1.
+	\]
+
+	Consequently, the required element exists
+	and is uniquely determined at every step.
+
+	After $k$ steps, every element of $G_k$
+	has been selected exactly once, and hence
+	the resulting sequence defines a permutation
+	$\pi \in \mathfrak{S}_k$.
+
+	By Lemma~\ref{lem:lehmer-remaining-rank},
+	the Lehmer code of the constructed
+	permutation satisfies
+	\[
+	L_k(\pi)=\ell.
+	\]
+
+	Thus, every valid Lehmer code corresponds
+	to a permutation, establishing surjectivity.
+
+	Furthermore, every selection is uniquely
+	determined by the current set of remaining
+	elements and the corresponding Lehmer digit.
+
+	Therefore, no two distinct permutations
+	can have the same Lehmer code, establishing
+	injectivity.
+
+	Hence, $L_k$ is a bijection.
+\end{proof}
+
+\begin{corollary}[Inverse Lehmer mapping]
+	\label{cor:lehmer-inverse}
+	The inverse mapping
+	\[
+	L_k^{-1} :
+	\mathcal{L}_k \longrightarrow \mathfrak{S}_k
+	\]
+	can be evaluated by successive selection
+	and removal of elements from an ordered
+	set of remaining elements.
+\end{corollary}
+
+\begin{proof}
+	The constructive procedure in the proof of
+	Theorem~\ref{thm:lehmer-bijection} uniquely
+	reconstructs the permutation corresponding
+	to any valid Lehmer code.
+\end{proof}
+
+\begin{proposition}[Cardinality of the Lehmer code space]
+	\label{prop:lehmer-cardinality}
+	For every non-negative integer $k$,
+	\[
+	|\mathcal{L}_k|=k!.
+	\]
+\end{proposition}
+
+\begin{proof}
+	For $k \geq 1$, each component $\ell_i$
+	has exactly $k-i$ possible values.
+
+	Since the components can be chosen
+	independently, we obtain
+	\begin{align*}
+		|\mathcal{L}_k|
+		&= \prod_{i=0}^{k-1}(k-i)\\
+		&= k!.
+	\end{align*}
+
+	For $k=0$, the code space contains exactly
+	one element, consistently with $0!=1$.
+\end{proof}
+
+\subsection{Factorial Number System}
+
+\begin{definition}[Factorial rank]
+	\label{def:factorial-rank}
+	For a valid Lehmer code $\ell \in \mathcal{L}_k$,
+	define its factorial rank by
+	\begin{equation}
+		F_k(\ell)
+		=
+		\sum_{i=0}^{k-1}\ell_i(k-i-1)!.
+		\label{eq:factorial-rank}
+	\end{equation}
+
+	For $k=0$, the empty sum is zero.
+\end{definition}
+
+\begin{theorem}[Bijectivity of factorial ranking]
+	\label{thm:factorial-bijection}
+	For every non-negative integer $k$, the mapping
+	\[
+	F_k : \mathcal{L}_k
+	\longrightarrow \{0,\ldots,k!-1\}
+	\]
+	is a bijection.
+\end{theorem}
+
+\begin{proof}
+	We proceed by induction on $k$.
+
+	\textbf{Base case.}
+	For $k=0$, the empty code has rank zero.
+	Since $0!=1$, the statement holds.
+
+	\textbf{Inductive step.}
+	Assume that the statement holds for $k-1$.
+
+	Every code $\ell \in \mathcal{L}_k$
+	can be decomposed into its first digit
+	$d=\ell_0$ and its remaining sequence
+	\[
+	t=(\ell_1,\ldots,\ell_{k-1})
+	\in \mathcal{L}_{k-1}.
+	\]
+
+	By Definition~\ref{def:factorial-rank},
+	\[
+	F_k(\ell)=d(k-1)!+F_{k-1}(t).
+	\]
+
+	By the inductive hypothesis, the rank of $t$
+	takes every integer value from zero to
+	$(k-1)!-1$ exactly once.
+
+	For a fixed first digit $d$, the resulting
+	ranks therefore form the integer interval
+	\[
+	I_d =
+	[d(k-1)!,(d+1)(k-1)!-1]
+	\cap \mathbb{Z}.
+	\]
+
+	Since $0 \leq d \leq k-1$, these intervals
+	are pairwise disjoint and consecutive.
+
+	Their union is
+	\[
+	\bigcup_{d=0}^{k-1} I_d
+	=
+	\{0,\ldots,k!-1\}.
+	\]
+
+	Every rank occurs exactly once within its
+	interval by the inductive hypothesis.
+
+	Hence, $F_k$ is both injective and surjective.
+
+	The statement follows by mathematical induction.
+\end{proof}
+
+\subsection{Iterative Evaluation}
+
+\begin{theorem}[Horner-like evaluation]
+	\label{thm:factorial-horner}
+	Let $\ell \in \mathcal{L}_k$ and define
+	\[
+	b_0=0,
+	\qquad
+	b_{i+1}=(k-i)b_i+\ell_i,
+	\quad 0 \leq i < k.
+	\]
+
+	Then
+	\[
+	b_k=F_k(\ell).
+	\]
+\end{theorem}
+
+\begin{proof}
+	We prove the following iteration invariant:
+	\[
+	b_i =
+	\sum_{j=0}^{i-1}
+	\ell_j \frac{(k-j-1)!}{(k-i)!},
+	\qquad 0 \leq i \leq k.
+	\]
+
+	\textbf{Base case.}
+	For $i=0$, the sum is empty and equals
+	$b_0=0$.
+
+	\textbf{Inductive step.}
+	Assume that the invariant holds for $i<k$.
+	Then
+	\begin{align*}
+		b_{i+1}
+		&= (k-i)b_i+\ell_i\\
+		&= (k-i)
+		\sum_{j=0}^{i-1}
+		\ell_j\frac{(k-j-1)!}{(k-i)!}
+		+\ell_i\\
+		&= \sum_{j=0}^{i-1}
+		\ell_j\frac{(k-j-1)!}{(k-i-1)!}
+		+\ell_i\\
+		&= \sum_{j=0}^{i}
+		\ell_j\frac{(k-j-1)!}{(k-i-1)!}.
+	\end{align*}
+
+	Thus, the invariant holds for $i+1$.
+
+	For $i=k$, using $0!=1$, we obtain
+	\[
+	b_k =
+	\sum_{j=0}^{k-1}\ell_j(k-j-1)!
+	= F_k(\ell).
+	\]
+\end{proof}
+
+\subsection{Inverse Factorial Mapping}
+
+\begin{theorem}[Factorial unranking]
+	\label{thm:factorial-unranking}
+	Let $k$ and $r$ be integers satisfying
+	$k\geq1$ and $0\leq r<k!$.
+
+	The first digit of the Lehmer code
+	corresponding to $r$ is
+	\[
+	d=\left\lfloor\frac{r}{(k-1)!}\right\rfloor.
+	\]
+
+	The rank of the remaining sequence is
+	\[
+	r'=r\bmod (k-1)!.
+	\]
+
+	Applying the same procedure recursively
+	to the remaining sequence reconstructs
+	the complete Lehmer code.
+\end{theorem}
+
+\begin{proof}
+	By the division algorithm, there exist
+	unique integers $d$ and $r'$ satisfying
+	\[
+	r=d(k-1)!+r',
+	\qquad
+	0 \leq r' < (k-1)!.
+	\]
+
+	Since $0 \leq r < k!$, we have
+	\[
+	0 \leq d \leq k-1.
+	\]
+
+	Therefore, $d$ is a valid first digit,
+	and $r'$ is a valid factorial rank for
+	a Lehmer code of length $k-1$.
+
+	By Theorem~\ref{thm:factorial-bijection},
+	the remaining sequence is uniquely
+	determined by $r'$.
+
+	Repeating the procedure decreases the
+	code length by one at every step.
+
+	The recursion terminates at the unique
+	empty code of rank zero.
+\end{proof}
+
+\subsection{Permutation Ranking and Unranking}
+
+\begin{theorem}[Bijectivity of permutation ranking]
+	\label{thm:permutation-bijection}
+	The permutation ranking function
+	\[
+	P_k=F_k\circ L_k
+	\]
+	is a bijection from $\mathfrak{S}_k$
+	to $\{0,\ldots,k!-1\}$.
+\end{theorem}
+
+\begin{proof}
+	By Theorem~\ref{thm:lehmer-bijection},
+	the Lehmer encoding $L_k$ is a bijection.
+
+	By Theorem~\ref{thm:factorial-bijection},
+	the factorial ranking function $F_k$
+	is also a bijection.
+
+	Since the composition of two bijections
+	is a bijection, the statement follows.
+\end{proof}
+
+\begin{corollary}[Permutation unranking]
+	The inverse permutation ranking function is
+	\[
+	P_k^{-1}=L_k^{-1}\circ F_k^{-1}.
+	\]
+\end{corollary}
+
+\begin{proof}
+	This follows from the inversion rule
+	for compositions of bijective mappings.
+\end{proof}
+
+\begin{theorem}[Lexicographic order preservation]
+	\label{thm:permutation-order}
+	The permutation ranking function $P_k$
+	preserves the lexicographic ordering
+	of permutations.
+\end{theorem}
+
+\begin{proof}
+	Let $\pi$ and $\sigma$ be two distinct
+	permutations, and let $i$ be the first
+	position at which they differ.
+
+	Assume that $\pi(i)<\sigma(i)$.
+
+	Since their preceding elements are identical,
+	their sets of remaining elements at position
+	$i$ are also identical.
+
+	Consequently, their Lehmer codes agree
+	at every position before $i$, and
+	\[
+	\ell_i^\pi < \ell_i^\sigma.
+	\]
+
+	Let $w=(k-i-1)!$.
+
+	The factorial ranks of the remaining
+	code suffixes are both in the interval
+	$[0,w-1]$.
+
+	Therefore,
+	\[
+	P_k(\sigma)-P_k(\pi)
+	\geq w-(w-1)=1.
+	\]
+
+	Hence, $P_k(\pi)<P_k(\sigma)$, proving
+	that lexicographic order is preserved.
+\end{proof}
+
+\begin{corollary}[Extreme permutation ranks]
+	The identity permutation has rank zero.
+	For $k \geq 1$, the reverse permutation
+	has rank $k!-1$.
+\end{corollary}
+
+\begin{proof}
+	The identity and reverse permutations
+	are respectively the lexicographically
+	smallest and largest permutations.
+
+	The result follows from bijectivity and
+	Theorem~\ref{thm:permutation-order}.
+\end{proof}
+
+\subsection{Implementation and Integer Range}
+
+The permutation encoding and decoding
+algorithms in \texttt{lib/core/factorial.h}
+are based on the constructions established
+in this section.
+
+Encoding combines Lehmer digit extraction
+with the iterative evaluation described in
+Theorem~\ref{thm:factorial-horner}.
+
+Decoding combines factorial unranking with
+successive selection and removal of elements
+from the set of remaining elements.
+
+The supported permutation length is
+\[
+0 \leq k \leq 12.
+\]
+
+The relevant factorial values are
+\begin{align*}
+	12! &= 479\,001\,600,\\
+	13! &= 6\,227\,020\,800.
+\end{align*}
+
+Since
+\[
+12! < 2^{32} < 13!,
+\]
+unsigned 32-bit integers can represent
+all factorial values and permutation ranks
+within the supported domain.
+
+Furthermore, the intermediate accumulator
+values in the iterative encoding satisfy
+\[
+0 \leq b_i \leq b_k \leq k!-1.
+\]
+
+Indeed, each iteration multiplies the
+accumulator by a positive integer and
+adds a non-negative digit.
+
+Thus, the iterative encoding can also
+be evaluated without integer overflow
+within the supported domain.

@@ -137,6 +137,99 @@ Use C++20 and target-based CMake. Verify both the application build and the stan
 
 Keep automated tests outside `app/main.cpp` and register them with CTest. Prefer clear contracts, simple representations and measurable performance improvements over speculative optimization.
 
+### Naming conventions
+
+Names should reflect the mathematical meaning, purpose and responsibility of the entities they represent.
+
+- Use PascalCase for class and type names.
+- Use camelCase for functions, member functions and local variables.
+- Prefix non-static data member names with `m_`.
+- Preserve established abbreviations consistently, such as `SpinID`, `PermID` and `PatchID`.
+- Use lowercase names for library header files.
+- Name test source files using the `test_` prefix followed by the corresponding header's basename, preserving its spelling.
+- Prefer descriptive names over unnecessary abbreviations, while allowing conventional mathematical symbols in clearly defined mathematical contexts.
+
+Naming consistency should improve readability and discoverability rather than impose unnecessary restrictions on mathematical notation.
+
+### Mathematical notation and operator semantics
+
+Mathematical notation and its corresponding implementation should follow consistent conventions throughout the project.
+
+The multiplication operator (`*`), when representing function composition, follows the mathematical convention that the right-hand operand is applied first:
+
+- `f * g` denotes the composition of `f` and `g`.
+- `(f * g)(x) = f(g(x))`.
+- `f * S` denotes the image of the set `S` under the mapping `f`.
+
+This convention applies consistently to rotations, permutations and other mathematical transformations throughout CubeX.
+
+Operator overloading should reflect the underlying mathematical semantics rather than merely provide syntactic convenience.
+
+Mathematical value types should follow these principles:
+
+- Prefer non-mutating operations that return new values.
+- Preserve the mathematical properties of the represented operations.
+- Introduce mutating alternatives only when justified by a concrete requirement.
+- Document operator semantics whenever their interpretation is not immediately evident.
+
+Mathematical notation, implementation and verification should use the same composition convention. Any conversion between different external conventions must be explicit.
+
+Detailed mathematical definitions, derivations and proofs belong in the dedicated mathematical documentation.
+
+### Code clarity and safety
+
+Code should prioritize clarity, correctness and maintainability over syntactic brevity.
+
+- Prefer explicit and easily understandable expressions over unnecessarily compact constructions.
+- Separate side effects from value computations when combining them would obscure the intent of the code.
+- Decompose complex logical expressions into descriptively named `const bool` variables when this improves readability.
+- Prefer `const` for local variables that are not intended to change.
+- Use `constexpr` where compile-time evaluation is meaningful and supported.
+- Use `[[nodiscard]]` when discarding a return value is likely to indicate a programming error.
+- Declare functions `noexcept` only when their non-throwing behavior can be guaranteed.
+- Prefer a single return point when it improves readability, reasoning or debugging, without treating it as an absolute requirement.
+- Make function preconditions explicit and use assertions where appropriate to detect violations of internal programming contracts.
+
+These principles should support human understanding rather than enforce mechanical coding patterns. Exceptions are acceptable when they provide a clear improvement in readability or correctness.
+
+### Test evaluation and diagnostics
+
+Tests should provide meaningful diagnostic information in addition to determining whether an implementation satisfies its requirements.
+
+- Evaluate independent checks even if a previous check has failed.
+- Avoid unintended short-circuit evaluation when combining independent test results.
+- Execute dependent checks only when their required preconditions have been verified.
+- Report individual failures with sufficient context to identify and reproduce the problem.
+- Include relevant input values, expected results and actual results in diagnostic messages.
+- Keep test evaluation, diagnostic reporting and result aggregation logically distinct.
+- Ensure that runtime verification remains active in both Debug and Release configurations.
+- Return a non-zero exit status if any required verification fails.
+
+Compile-time verification using `static_assert` should complement runtime testing where appropriate.
+
+The objective is to maximize useful diagnostic information without compromising the safety or correctness of the test execution itself.
+
+### Verification strategy and test coverage
+
+Verification should establish confidence in the correctness of an implementation through systematic, reproducible and mathematically justified testing.
+
+- Derive test cases from documented requirements, mathematical properties and public interface contracts.
+- Prefer independent reference implementations that use different algorithms or mathematical formulations from the production implementation.
+- Avoid relying exclusively on round-trip tests, as complementary implementation errors may remain undetected.
+- Use exhaustive verification when the size of the input or state space makes it computationally practical.
+- Use targeted test cases and reproducible sampling when exhaustive verification is impractical.
+- Include boundary cases, identity elements, empty states and other mathematically significant special cases.
+- Verify mathematical invariants and algebraic properties wherever applicable.
+- Distinguish component tests from integration tests. Verify both individual components and their interactions.
+- Preserve existing verification tests when refactoring or optimizing an implementation.
+- Keep verification independent of the production implementation wherever reasonably possible.
+
+The scope and computational cost of verification should be proportional to the complexity, risks and responsibilities of the component under test.
+
+Test coverage metrics are useful indicators, but high coverage alone does not establish correctness.
+
+Mathematical proofs and computational verification complement each other: proofs establish the correctness of the mathematical model, while tests provide evidence that the implementation conforms to that model.
+
 ## Documentation
 
 Write documentation and commit messages in English. Explain mathematical concepts, invariants, design rationale and cross-module relationships in Markdown. Keep header comments concise and focused on non-obvious contracts. Prefer readable implementations over comments explaining individual implementation steps.

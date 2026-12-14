@@ -1,0 +1,303 @@
+% !TeX root = ../main.tex
+
+\section{Binomial Coefficients}
+
+\begin{definition}[Binomial coefficient]
+	For non-negative integers $n$ and $k$, the binomial
+	coefficient is defined as
+	\[
+	\binom{n}{k} =
+	\begin{cases}
+		\dfrac{n!}{k!(n-k)!}, & 0 \leq k \leq n,\\
+		0, & k > n.
+	\end{cases}
+	\]
+\end{definition}
+
+\begin{proposition}[Combinatorial interpretation]
+	\label{prop:binomial-interpretation}
+	Let $X$ be a finite set of cardinality $n$.
+
+	For every non-negative integer $k$,
+	the number of $k$-element subsets of $X$
+	is $\binom{n}{k}$.
+\end{proposition}
+
+\begin{proof}
+	For $k>n$, no such subset exists.
+
+	For $0\leq k\leq n$, the number of
+	ordered selections of $k$ distinct
+	elements from $X$ is
+	\[
+	\frac{n!}{(n-k)!}.
+	\]
+
+	Every $k$-element subset corresponds
+	to exactly $k!$ such ordered selections.
+
+	Consequently, the number of
+	$k$-element subsets is
+	\[
+	\frac{n!}{k!(n-k)!}
+	=\binom{n}{k}.
+	\]
+\end{proof}
+
+\subsection{Pascal's Identity}
+
+\begin{theorem}[Pascal's identity]
+	\label{thm:pascal}
+	For integers $n \geq 1$ and $k \geq 1$,
+	\begin{equation}
+		\binom{n}{k}
+		=
+		\binom{n-1}{k-1} + \binom{n-1}{k}.
+		\label{eq:pascal}
+	\end{equation}
+\end{theorem}
+
+\begin{proof}
+	Let $X$ be a set of $n$ elements, and let $x \in X$
+	be a distinguished element.
+
+	Every $k$-element subset of $X$ belongs to exactly
+	one of the following two categories:
+
+	\begin{enumerate}
+		\item Subsets containing $x$. The remaining $k-1$
+		elements must be selected from the other
+		$n-1$ elements. Their number is
+		$\binom{n-1}{k-1}$.
+
+		\item Subsets not containing $x$. All $k$ elements
+		must be selected from the other $n-1$
+		elements. Their number is $\binom{n-1}{k}$.
+	\end{enumerate}
+
+	Since these two categories are disjoint and together
+	contain every $k$-element subset of $X$, we obtain
+	\[
+	\binom{n}{k}
+	=
+	\binom{n-1}{k-1} + \binom{n-1}{k}.
+	\]
+
+\end{proof}
+
+\subsection{Recursive Construction}
+
+Pascal's identity (Theorem~\ref{thm:pascal}),
+together with the boundary conditions
+\[
+\binom{n}{0} = 1,
+\qquad
+\binom{n}{k} = 0 \quad \text{for } k > n,
+\]
+provides a recursive method for constructing
+a table of binomial coefficients.
+
+The implementation in \texttt{lib/core/binom.h}
+uses this construction to generate a lookup table
+at compile time.
+
+The supported domain is restricted to
+\[
+0 \leq n \leq 24,
+\qquad
+0 \leq k \leq 5.
+\]
+
+Within this domain, the largest binomial
+coefficient is
+\[
+\binom{24}{5} = 42\,504.
+\]
+
+Consequently, all table entries and intermediate
+sums are representable using unsigned 32-bit
+integer arithmetic.
+
+\subsection{Multiplicative Formula}
+
+\begin{theorem}[Multiplicative formula]
+	\label{thm:binom-multiplicative}
+	For integers $0 \leq k \leq n$,
+	\begin{equation}
+		\binom{n}{k}
+		=
+		\prod_{i=1}^{k}\frac{n-i+1}{i}.
+		\label{eq:binom-multiplicative}
+	\end{equation}
+\end{theorem}
+
+\begin{proof}
+	By the factorial definition,
+	\begin{align*}
+		\binom{n}{k}
+		&= \frac{n!}{k!(n-k)!}\\
+		&= \frac{n(n-1)\cdots(n-k+1)}
+		{1 \cdot 2 \cdots k}\\
+		&= \prod_{i=1}^{k}\frac{n-i+1}{i}.
+	\end{align*}
+
+	For $k=0$, the empty product is defined as $1$,
+	which agrees with $\binom{n}{0}=1$.
+\end{proof}
+
+\subsection{Exact Integer Arithmetic}
+
+\begin{lemma}[Iteration invariant]
+	\label{lem:binom-invariant}
+	Let $n$ and $k$ be integers satisfying
+	$0 \leq k \leq n$.
+
+	Define the sequence
+	\[
+	a_0 = 1,
+	\qquad
+	a_i = \frac{a_{i-1}(n-i+1)}{i},
+	\quad 1 \leq i \leq k.
+	\]
+
+	Then, for every $0 \leq i \leq k$,
+	\[
+	a_i = \binom{n}{i}.
+	\]
+\end{lemma}
+
+\begin{proof}
+	We proceed by induction on $i$.
+
+	\textbf{Base case.}
+	For $i=0$,
+	\[
+	a_0 = 1 = \binom{n}{0}.
+	\]
+
+	\textbf{Inductive step.}
+	Assume that
+	\[
+	a_{i-1} = \binom{n}{i-1}.
+	\]
+
+	Then
+	\begin{align*}
+		a_i
+		&= \frac{a_{i-1}(n-i+1)}{i}\\
+		&= \binom{n}{i-1}\frac{n-i+1}{i}\\
+		&= \frac{n!}{(i-1)!(n-i+1)!}
+		\frac{n-i+1}{i}\\
+		&= \frac{n!}{i!(n-i)!}\\
+		&= \binom{n}{i}.
+	\end{align*}
+
+	Thus, the invariant holds for every
+	$0 \leq i \leq k$ by mathematical induction.
+\end{proof}
+
+\begin{corollary}[Exact division]
+	Every division in the recurrence of
+	Lemma~\ref{lem:binom-invariant} is exact.
+	In particular,
+	\[
+	i \mid a_{i-1}(n-i+1)
+	\]
+	for every $1 \leq i \leq k$.
+\end{corollary}
+
+\begin{proof}
+	By Lemma~\ref{lem:binom-invariant},
+	\[
+	a_{i-1}(n-i+1)
+	= i\binom{n}{i}.
+	\]
+	Since the binomial coefficient is an integer,
+	the numerator is divisible by $i$.
+\end{proof}
+
+\subsection{Integer Range Analysis}
+
+\begin{proposition}[Absence of integer overflow]
+	\label{prop:binom-overflow}
+	For $0 \leq n \leq 24$ and $0 \leq k \leq 5$,
+	the multiplicative algorithm can be evaluated
+	without overflow using unsigned 32-bit integers.
+\end{proposition}
+
+\begin{proof}
+	If $k>n$, the algorithm returns zero without
+	evaluating the recurrence.
+
+	Otherwise, by Lemma~\ref{lem:binom-invariant},
+	the intermediate product at iteration $i$ is
+	\[
+	a_{i-1}(n-i+1) = i\binom{n}{i}.
+	\]
+
+	For $1\leq i\leq k\leq5$ and $n\leq24$,
+	the combinatorial interpretation gives
+	\[
+	\binom{n}{i}\leq\binom{24}{i}.
+	\]
+
+	Furthermore, the sequence
+	$\binom{24}{j}$ is increasing
+	for $0\leq j\leq5$, since
+	\[
+	\frac{\binom{24}{j+1}}{\binom{24}{j}}
+	=\frac{24-j}{j+1}>1
+	\qquad (0\leq j<5).
+	\]
+
+	Consequently, we obtain
+	\begin{align*}
+		i\binom{n}{i}
+		&\leq 5\binom{24}{5}\\
+		&= 212\,520\\
+		&< 2^{32}.
+	\end{align*}
+
+	Therefore, every intermediate product and
+	every resulting quotient is representable
+	as an unsigned 32-bit integer.
+\end{proof}
+\subsection{Verification Strategy}
+
+The production implementation and its reference
+implementation are based on two distinct
+mathematical constructions:
+
+\begin{itemize}
+	\item The production implementation uses
+	Pascal's identity to construct a
+	compile-time lookup table.
+
+	\item The reference implementation uses
+	the multiplicative recurrence with
+	exact integer division.
+\end{itemize}
+
+The supported input domain is
+\[
+D = \{0,\ldots,24\} \times \{0,\ldots,5\}.
+\]
+
+Its cardinality is
+\[
+|D| = 25 \cdot 6 = 150.
+\]
+
+Since the domain is finite and sufficiently small,
+exhaustive verification is practical.
+
+The verification compares the results of both
+implementations for every input pair in $D$,
+including the boundary cases and the cases
+where $k>n$.
+
+The mathematical proofs establish the correctness
+of the underlying algorithms, while exhaustive
+verification checks the agreement of their
+concrete implementations over the entire
+supported domain.
