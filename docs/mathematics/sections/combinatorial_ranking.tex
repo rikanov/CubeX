@@ -1,0 +1,372 @@
+% !TeX root = ../main.tex
+
+\section{Combinatorial Ranking}
+\label{sec:combinatorial-ranking}
+
+\subsection{Finite Sets of Fixed Cardinality}
+
+\begin{definition}[Finite ground set]
+	For every non-negative integer $n$, define
+	\[
+	G_n = \{0,1,\ldots,n-1\},
+	\]
+	where $G_0 = \varnothing$.
+\end{definition}
+
+\begin{definition}[Family of subsets]
+	For integers $0 \leq k \leq n$, define
+	\[
+	\mathcal{S}_{n,k}
+	= \{S \subseteq G_n : |S| = k\}.
+	\]
+
+	The cardinality of this family is
+	\[
+	|\mathcal{S}_{n,k}| = \binom{n}{k}.
+	\]
+\end{definition}
+
+\subsection{Ranking Function}
+
+The objective is to construct a bijective function
+\[
+C_{n,k} :
+\mathcal{S}_{n,k}
+\longrightarrow
+\left\{0,\ldots,\binom{n}{k}-1\right\}.
+\]
+
+Such a function assigns a unique, dense,
+zero-based index to every $k$-element subset
+of $G_n$.
+
+\begin{definition}[Combinatorial rank]
+	\label{def:combinatorial-rank}
+	Let $S \in \mathcal{S}_{n,k}$, and write its
+	elements in strictly increasing order:
+	\[
+	S = \{s_0,s_1,\ldots,s_{k-1}\},
+	\qquad
+	s_0 < s_1 < \cdots < s_{k-1}.
+	\]
+
+	The combinatorial rank of $S$ is defined as
+	\begin{equation}
+		C_{n,k}(S)
+		=
+		\sum_{i=0}^{k-1}\binom{s_i}{i+1}.
+		\label{eq:combinatorial-rank}
+	\end{equation}
+
+	For $k=0$, the empty sum is defined as zero:
+	\[
+	C_{n,0}(\varnothing) = 0.
+	\]
+\end{definition}
+
+\subsection{Illustrative Example}
+
+Consider the family $\mathcal{S}_{4,2}$.
+Its cardinality is
+\[
+|\mathcal{S}_{4,2}| = \binom{4}{2} = 6.
+\]
+
+The combinatorial ranks of its elements are
+shown in Table~\ref{tab:combinatorial-example}.
+
+\begin{table}[htbp]
+	\centering
+	\begin{tabular}{c c c}
+		\hline
+		Subset $S$ & Rank calculation & $C_{4,2}(S)$ \\
+		\hline
+		$\{0,1\}$ & $0+0$ & 0 \\
+		$\{0,2\}$ & $0+1$ & 1 \\
+		$\{1,2\}$ & $1+1$ & 2 \\
+		$\{0,3\}$ & $0+3$ & 3 \\
+		$\{1,3\}$ & $1+3$ & 4 \\
+		$\{2,3\}$ & $2+3$ & 5 \\
+		\hline
+	\end{tabular}
+	\caption{Combinatorial ranks for $n=4$ and $k=2$.}
+	\label{tab:combinatorial-example}
+\end{table}
+
+In this example, every integer in the interval
+$[0,5]$ occurs exactly once.
+
+The resulting ordering is known as
+colexicographic order.
+
+\subsection{Proof of Bijectivity}
+
+\begin{theorem}[Bijectivity of combinatorial ranking]
+	\label{thm:combinatorial-bijection}
+	For every pair of integers $0 \leq k \leq n$,
+	the combinatorial ranking function
+	\[
+	C_{n,k} :
+	\mathcal{S}_{n,k}
+	\longrightarrow
+	\left\{0,\ldots,\binom{n}{k}-1\right\}
+	\]
+	defined in Definition~\ref{def:combinatorial-rank}
+	is a bijection.
+\end{theorem}
+
+\begin{proof}
+	We proceed by induction on $k$, proving the
+	statement simultaneously for every $n \geq k$.
+
+	\textbf{Base case.}
+	For $k=0$, the family $\mathcal{S}_{n,0}$
+	contains exactly one element, the empty set.
+
+	Since
+	\[
+	C_{n,0}(\varnothing)=0,
+	\qquad
+	\binom{n}{0}=1,
+	\]
+	the ranking function is a bijection between
+	$\{\varnothing\}$ and $\{0\}$.
+
+	\textbf{Inductive hypothesis.}
+	Assume that the statement holds for $k-1$
+	and every ground set of size at least $k-1$.
+
+	\textbf{Inductive step.}
+	Let $n \geq k$ and $k \geq 1$.
+
+	For every $S \in \mathcal{S}_{n,k}$,
+	let
+	\[
+	m = \max S,
+	\qquad
+	T = S \setminus \{m\}.
+	\]
+
+	Then
+	\[
+	k-1 \leq m \leq n-1,
+	\qquad
+	T \in \mathcal{S}_{m,k-1}.
+	\]
+
+	By the definition of the combinatorial rank,
+	\begin{equation}
+		C_{n,k}(S)
+		=
+		\binom{m}{k} + C_{m,k-1}(T).
+		\label{eq:rank-recursion}
+	\end{equation}
+
+	By the inductive hypothesis, as $T$ ranges over
+	$\mathcal{S}_{m,k-1}$, its rank takes every
+	integer value from $0$ to
+	$\binom{m}{k-1}-1$ exactly once.
+
+	Consequently, the ranks of all $k$-element
+	subsets whose maximum element is $m$ form
+	the integer interval
+	\[
+	I_m =
+	\left[
+	\binom{m}{k},
+	\binom{m}{k}+\binom{m}{k-1}-1
+	\right]
+	\cap \mathbb{Z}.
+	\]
+
+	By Pascal's identity (Theorem~\ref{thm:pascal}),
+	this interval can be written as
+	\[
+	I_m =
+	\left[
+	\binom{m}{k},
+	\binom{m+1}{k}-1
+	\right]
+	\cap \mathbb{Z}.
+	\]
+
+	These intervals are pairwise disjoint and
+	consecutive, since
+	\[
+	\max I_m + 1 = \min I_{m+1}
+	\]
+	for every $k-1 \leq m < n-1$.
+
+	Furthermore, the first interval begins at
+	\[
+	\min I_{k-1} = \binom{k-1}{k} = 0,
+	\]
+	and the last interval ends at
+	\[
+	\max I_{n-1} = \binom{n}{k}-1.
+	\]
+
+	Therefore,
+	\[
+	\bigcup_{m=k-1}^{n-1} I_m
+	=
+	\left\{0,\ldots,\binom{n}{k}-1\right\}.
+	\]
+
+	Within each interval, every rank occurs exactly
+	once by the inductive hypothesis.
+	Ranks belonging to different intervals cannot
+	coincide because the intervals are disjoint.
+
+	Thus, the ranking function is both injective
+	and surjective, and hence bijective.
+
+	The statement follows by mathematical induction.
+\end{proof}
+
+\subsection{Inverse Mapping}
+
+\begin{definition}[Combinatorial unranking]
+	\label{def:combinatorial-unranking}
+	The inverse of the combinatorial ranking function
+	is denoted by
+	\[
+	U_{n,k} :
+	\left\{0,\ldots,\binom{n}{k}-1\right\}
+	\longrightarrow \mathcal{S}_{n,k}.
+	\]
+
+	By Theorem~\ref{thm:combinatorial-bijection},
+	this inverse exists and is unique.
+\end{definition}
+
+\begin{theorem}[Recursive unranking]
+	\label{thm:recursive-unranking}
+	Let $n$, $k$ and $r$ be integers satisfying
+	\[
+	0\leq k\leq n,
+	\qquad
+	0\leq r<\binom{n}{k}.
+	\]
+	For $k=0$, the inverse mapping is given by
+	\[
+	U_{n,0}(0) = \varnothing.
+	\]
+
+	For $k \geq 1$, let $m$ be the unique integer
+	satisfying
+	\[
+	k-1 \leq m \leq n-1
+	\]
+	and
+	\[
+	\binom{m}{k}
+	\leq r
+	< \binom{m+1}{k}.
+	\]
+
+	Then the inverse mapping is given by
+	\begin{equation}
+		U_{n,k}(r)
+		=
+		\{m\} \cup
+		U_{m,k-1}\left(r-\binom{m}{k}\right).
+		\label{eq:unranking-recursion}
+	\end{equation}
+\end{theorem}
+
+\begin{proof}
+	We proceed by induction on $k$.
+
+	For $k=0$, the empty set is the unique
+	subset with rank zero.
+
+	For $k \geq 1$, the interval decomposition
+	established in the proof of
+	Theorem~\ref{thm:combinatorial-bijection}
+	guarantees the existence and uniqueness of $m$.
+
+	Let
+	\[
+	r' = r-\binom{m}{k}.
+	\]
+
+	By Pascal's identity,
+	\begin{align*}
+		0 \leq r'
+		&< \binom{m+1}{k}-\binom{m}{k}\\
+		&= \binom{m}{k-1}.
+	\end{align*}
+
+	Therefore, $r'$ belongs to the domain of
+	$U_{m,k-1}$.
+
+	By the inductive hypothesis, the subset
+	\[
+	T = U_{m,k-1}(r')
+	\]
+	satisfies
+	\[
+	C_{m,k-1}(T)=r'.
+	\]
+
+	Since $T \subseteq G_m$, every element of $T$
+	is strictly smaller than $m$.
+
+	Consequently, the set
+	\[
+	S = T \cup \{m\}
+	\]
+	belongs to $\mathcal{S}_{n,k}$.
+
+	Using Equation~\eqref{eq:rank-recursion},
+	we obtain
+	\begin{align*}
+		C_{n,k}(S)
+		&= \binom{m}{k}+C_{m,k-1}(T)\\
+		&= \binom{m}{k}+r'\\
+		&= r.
+	\end{align*}
+
+	The uniqueness of $S$ follows from the
+	bijectivity of the ranking function.
+
+	Since each recursive step decreases $k$ by one,
+	the recursion terminates at $k=0$.
+\end{proof}
+\subsubsection{Illustrative Example}
+
+Consider the reconstruction of a three-element
+subset of $G_6$ from rank $r=13$.
+
+The recursive steps are shown in
+Table~\ref{tab:unranking-example}.
+
+\begin{table}[htbp]
+	\centering
+	\begin{tabular}{c c c c c c}
+		\hline
+		Step & $n$ & $k$ & $r$ & $m$ & $r'$ \\
+		\hline
+		1 & 6 & 3 & 13 & 5 & 3 \\
+		2 & 5 & 2 &  3 & 3 & 0 \\
+		3 & 3 & 1 &  0 & 0 & 0 \\
+		\hline
+	\end{tabular}
+	\caption{Recursive unranking of rank $13$.}
+	\label{tab:unranking-example}
+\end{table}
+
+The reconstructed subset is
+\[
+U_{6,3}(13)=\{0,3,5\}.
+\]
+
+Applying the ranking function to this subset
+confirms the result:
+\begin{align*}
+	C_{6,3}(\{0,3,5\})
+	&= \binom{0}{1}+\binom{3}{2}+\binom{5}{3}\\
+	&= 0+3+10\\
+	&= 13.
+\end{align*}

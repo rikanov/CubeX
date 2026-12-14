@@ -9,7 +9,7 @@
 
 ## Mathematics
 
--   [Conventions](mathematics/conventions.md)
--   [Cube state](mathematics/cube_state.md)
--   [Orientation](mathematics/orientation.md)
--   [Spatial model](mathematics/spatial_model.md)
+-   [Mathematical Foundations of CubeX (PDF)](mathematics.pdf):
+    binomial coefficients, combinatorial ranking, permutation ranking,
+    Patch representation, dense state indexing and rotation.
+-   [LaTeX source](mathematics/): source files of the mathematical documentation.
