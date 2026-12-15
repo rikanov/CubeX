@@ -208,7 +208,7 @@ Spatial transformation and inversion return new rotation descriptions.
 
 The implementation is verified by:
 
-- `tests/spatial/test_CRotation.cpp`
+- `tests/spatial/test_crotation.cpp`
 
 Verification covers all supported cube dimensions.
 

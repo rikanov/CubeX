@@ -146,7 +146,7 @@ The size of the output range determines the permutation size `n`.
 
 ### Verification
 
-Test file: `tests/core/test_Factorial.cpp`
+Test file: `tests/core/test_factorial.cpp`
 
 - All supported factorial values.
 - Known permutation ranks.

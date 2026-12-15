@@ -108,7 +108,7 @@ Both surface and interior positions participate in the same orbit classification
 
 The implementation is verified by:
 
-- `tests/spatial/test_COrbit.cpp`
+- `tests/spatial/test_corbit.cpp`
 
 Verification exhaustively covers all spatial positions and all 24 orientations for every supported cube dimension.
 

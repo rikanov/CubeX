@@ -123,7 +123,7 @@ Interior positions are treated in the same manner as surface positions. No speci
 
 The implementation is verified by:
 
-- `tests/spatial/test_LayerMap.cpp`
+- `tests/spatial/test_layermap.cpp`
 
 Verification covers all supported cube dimensions and all positional orbits.
 
