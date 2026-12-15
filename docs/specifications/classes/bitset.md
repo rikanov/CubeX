@@ -379,7 +379,7 @@ Stream output is a runtime operation.
 
 The implementation is verified by:
 
-- `tests/core/test_BitSet.cpp`
+- `tests/core/test_bitset.cpp`
 
 Verification covers all three supported integer types.
 

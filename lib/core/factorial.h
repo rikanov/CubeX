@@ -1,7 +1,7 @@
 #ifndef CUBEX_CORE_FACTORIAL_H
 #define CUBEX_CORE_FACTORIAL_H
 
-#include "bit64set.h"
+#include "bitset.h"
 
 #include <array>
 #include <cassert>

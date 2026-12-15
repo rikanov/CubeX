@@ -51,6 +51,7 @@ gmon.out
 /docs/mathematics/**/*.fls
 /docs/mathematics/**/*.fdb_latexmk
 /docs/mathematics/**/*.pdf
+!/docs/mathematics/mathematics.pdf
 
 # TeXstudio local files
 /docs/mathematics/**/*.tex~

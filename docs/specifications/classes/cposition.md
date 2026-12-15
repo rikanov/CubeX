@@ -173,8 +173,8 @@ Rotation operations return new values without modifying the original object.
 
 The implementation is verified by:
 
-- `tests/spatial/test_CPosition.cpp`
-- `tests/spatial/test_CPositionLookUp.cpp`
+- `tests/spatial/test_cposition.cpp`
+- `tests/spatial/test_cposition_lookup.cpp`
 
 Verification covers all supported cube dimensions.
 

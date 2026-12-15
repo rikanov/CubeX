@@ -1,4 +1,4 @@
-#include <permutation3.h>
+#include <perm3.h>
 #include "../reference_orientation.h"
 
 namespace

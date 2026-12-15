@@ -3,7 +3,7 @@
 
 #include <axis.h>
 #include <turn.h>
-#include <permutation3.h>
+#include <perm3.h>
 
 class SpinLookUp
 {

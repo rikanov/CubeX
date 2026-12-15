@@ -3,7 +3,7 @@
 
 #include "spin.h"
 #include "base.h"
-#include "bit64set.h"
+#include "bitset.h"
 #include "factorial.h"
 #include "binom.h"
 

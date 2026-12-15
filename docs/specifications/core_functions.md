@@ -76,7 +76,7 @@ Verification is performed at compile time using `static_assert`.
 
 Header: `lib/core/factorial.h`
 
-The mathematical foundations are established in [Mathematical Foundations of CubeX](mathematics.pdf).
+The mathematical foundations are established in [Mathematical Foundations of CubeX](../mathematics/mathematics.pdf).
 
 ### factorial
 
@@ -146,7 +146,7 @@ The size of the output range determines the permutation size `n`.
 
 ### Verification
 
-Test file: `tests/core/test_Factorial.cpp`
+Test file: `tests/core/test_factorial.cpp`
 
 - All supported factorial values.
 - Known permutation ranks.
@@ -165,7 +165,7 @@ Verification combines compile-time assertions with runtime tests.
 
 Header: `lib/core/binom.h`
 
-The mathematical foundations are established in [Mathematical Foundations of CubeX](mathematics.pdf).
+The mathematical foundations are established in [Mathematical Foundations of CubeX](../mathematics/mathematics.pdf).
 
 ### binom
 

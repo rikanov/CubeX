@@ -20,7 +20,7 @@ Every cube orientation maps this reference position to a position within the sam
 The orientation set associated with a layer selection contains exactly those orientations whose corresponding positions belong to at least one selected layer.
 Different orientations may correspond to the same spatial position. Consequently, the cardinality of an orientation set does not necessarily equal the number of distinct spatial positions.
 Rotations about a coordinate axis preserve membership in layers perpendicular to that axis.
-The mathematical foundations of orientation sets and partial rotations are established in [Mathematical Foundations of CubeX](../mathematics.pdf).
+The mathematical foundations of orientation sets and partial rotations are established in [Mathematical Foundations of CubeX](../../mathematics/mathematics.pdf).
 
 ## Representation
 
@@ -123,7 +123,7 @@ Interior positions are treated in the same manner as surface positions. No speci
 
 The implementation is verified by:
 
-- `tests/spatial/test_LayerMap.cpp`
+- `tests/spatial/test_layermap.cpp`
 
 Verification covers all supported cube dimensions and all positional orbits.
 
