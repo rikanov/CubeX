@@ -17,7 +17,7 @@ The class is independent of cube dimensions, spatial positions, and orbit geomet
 
 ## Mathematical foundations
 
-The mathematical foundations of the class are established in [Mathematical Foundations of CubeX](../mathematics.pdf), including:
+The mathematical foundations of the class are established in [Mathematical Foundations of CubeX](../../mathematics/mathematics.pdf), including:
 
 - Combinatorial ranking.
 - Permutation ranking.

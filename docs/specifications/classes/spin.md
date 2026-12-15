@@ -36,7 +36,7 @@ Composition follows the mathematical convention established in the development g
 
 The right-hand operand is applied first.
 
-Further mathematical background is provided in [Mathematical Foundations of CubeX](../mathematics.pdf).
+Further mathematical background is provided in [Mathematical Foundations of CubeX](../../mathematics/mathematics.pdf).
 
 ## Representation
 
