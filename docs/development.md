@@ -137,6 +137,42 @@ Use C++20 and target-based CMake. Verify both the application build and the stan
 
 Keep automated tests outside `app/main.cpp` and register them with CTest. Prefer clear contracts, simple representations and measurable performance improvements over speculative optimization.
 
+### Documentation consistency
+
+Documentation is an integral part of the implementation and must remain consistent with the code.
+Whenever a documented class is modified, its associated specification and other affected documentation must be reviewed and updated where necessary.
+Changes affecting public interfaces, semantics, invariants, preconditions, postconditions, design decisions, or verification coverage must be reflected in the corresponding documentation before integration.
+Documentation updates required by an implementation change are part of that change, not optional follow-up tasks.
+Class specifications should summarize verification objectives and identify the associated tests. Detailed test documentation, when justified, should be maintained separately.
+
+### Class specification structure
+
+Class specifications must be written in English using Markdown and maintained in the `docs/classes/` directory.
+Each class should have a dedicated documentation file named after the class using lowercase letters.
+Class specifications should follow the following standard structure:
+
+-   **ClassName**
+-   **Purpose**
+-   **Responsibilities**
+-   **Mathematical foundations**
+-   **Public interface**
+-   **Invariants**
+-   **Preconditions** and **postconditions**
+-   **Design decisions**
+-   **Verification**
+
+
+This structure provides a common organizational framework rather than a rigid template. Additional sections may be introduced depending on the purpose, complexity, and specific characteristics of the class. Sections that are not applicable may be omitted.
+
+Class specifications should describe the responsibilities, semantics, contracts, and design rationale of the class rather than merely reproduce its implementation.
+Detailed mathematical derivations and proofs should be maintained in the mathematical documentation and referenced from the corresponding class specifications.
+Implementation-specific supporting classes, such as lookup tables, may be documented within the specification of the class they support when a separate specification would provide little additional value.
+
+Every class subject to dedicated unit testing must have a corresponding specification, including reusable utility classes and template classes belonging to the core library.
+This requirement also applies to independently tested functions and other reusable components, even when they are not represented by classes.
+The specification defines the expected behavior and provides the basis for verification. Tests must verify documented requirements rather than merely reproduce or confirm the behavior of the current implementation.
+Closely related supporting components may share a specification, provided that their individual responsibilities, contracts, and verification objectives are clearly documented.
+
 ### Naming conventions
 
 Names should reflect the mathematical meaning, purpose and responsibility of the entities they represent.
