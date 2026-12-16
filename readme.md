@@ -32,6 +32,7 @@ Rather than providing another conventional Rubik's Cube solver, CubeX aims to es
 - OpenGL and GLSL
 - GLFW
 - GCC and Clang
+- LaTeX and TeXstudio
 
 ## AI-assisted development
 
@@ -41,9 +42,9 @@ AI assistance is used for architectural discussions, selected implementation tas
 
 The original mathematical model, algorithmic concepts, and overall project direction originate from the author. All design decisions, acceptance of AI-generated contributions, and responsibility for the resulting software remain with the author.
 
-The project emphasizes mathematical correctness, understanding of the implementation, maintainability, and automated verification, regardless of whether individual contributions are human-written or AI-assisted.
+The project emphasizes mathematical correctness, understanding of the implementation, maintainability, and automated verification, regardless of whether individual contributions are human-written or AI-assisted. The ultimate goal of CubeX is not merely to build software with AI assistance, but to develop the knowledge and skills necessary to build it independently. Time saved through delegation is reinvested in learning, understanding, and professional growth.
 
-### Implementation can be delegated; understanding and responsibility cannot.
+> Implementation can be delegated; understanding and responsibility cannot.
 
 ## License
 
